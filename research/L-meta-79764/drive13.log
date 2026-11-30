@@ -1,0 +1,533 @@
+SPLIT 12 () after 50s
+SPLIT 18 () after 50s
+SPLIT 2 () after 51s
+SPLIT 16 () after 51s
+SPLIT 15 () after 51s
+SPLIT 5 () after 52s
+SPLIT 28 () after 51s
+SPLIT 31 () after 50s
+SPLIT 25 () after 52s
+SPLIT 32 () after 50s
+SPLIT 21 () after 52s
+SPLIT 29 () after 52s
+OK 12 (2,) cpu 21.78 rss 5077876
+OK 12 (3,) cpu 1.46 rss 2846736
+OK 12 (4,) cpu 1.39 rss 2847052
+OK 12 (0,) cpu 43.96 rss 7375852
+SPLIT 12 (1,) after 50s
+SPLIT 35 () after 51s
+SPLIT 44 () after 51s
+SPLIT 42 () after 52s
+OK 12 (8,) cpu 5.35 rss 3287104
+OK 18 (0,) cpu 8.98 rss 3651080
+OK 12 (9,) cpu 19.55 rss 4842936
+OK 12 (5,) cpu 48.95 rss 7885116
+OK 12 (10,) cpu 27.57 rss 5670668
+OK 18 (3,) cpu 1.46 rss 2847020
+OK 18 (4,) cpu 5.78 rss 3322516
+OK 12 (7,) cpu 36.23 rss 6538832
+OK 18 (7,) cpu 1.45 rss 2847132
+OK 18 (5,) cpu 8.89 rss 3660876
+SPLIT 12 (6,) after 51s
+OK 18 (2,) cpu 24.25 rss 5323832
+OK 18 (8,) cpu 8.57 rss 3612320
+OK 18 (9,) cpu 9.54 rss 3739340
+OK 18 (6,) cpu 16.21 rss 4443960
+OK 2 (3,) cpu 4.24 rss 3128012
+OK 18 (1,) cpu 42.41 rss 7131276
+OK 2 (2,) cpu 8.85 rss 3619704
+OK 18 (10,) cpu 16.75 rss 4494260
+OK 2 (7,) cpu 1.5 rss 2847012
+OK 2 (4,) cpu 6.91 rss 3423016
+OK 2 (6,) cpu 15.41 rss 4352556
+OK 2 (5,) cpu 33.29 rss 6246076
+SPLIT 2 (1,) after 50s
+OK 2 (9,) cpu 31.65 rss 6131120
+OK 2 (0,) cpu 58.52 rss 8771020
+OK 16 (2,) cpu 9.82 rss 3723616
+OK 2 (8,) cpu 44.16 rss 7281072
+OK 16 (3,) cpu 9.63 rss 3722680
+OK 2 (10,) cpu 43.38 rss 7301524
+OK 16 (4,) cpu 14.04 rss 4202204
+OK 16 (6,) cpu 8.29 rss 3600004
+OK 16 (7,) cpu 7.34 rss 3454604
+OK 16 (5,) cpu 30.28 rss 5905216
+SPLIT 16 (0,) after 51s
+OK 15 (0,) cpu 5.41 rss 3242928
+SPLIT 16 (1,) after 51s
+OK 16 (8,) cpu 24.28 rss 5329188
+OK 15 (4,) cpu 4.33 rss 3148696
+OK 16 (9,) cpu 27.66 rss 5644624
+OK 15 (5,) cpu 3.95 rss 3126636
+OK 15 (7,) cpu 1.49 rss 2847148
+OK 15 (6,) cpu 6.32 rss 3375788
+OK 15 (2,) cpu 12.68 rss 4064264
+OK 15 (3,) cpu 12.98 rss 4067880
+OK 15 (9,) cpu 3.43 rss 3058580
+OK 15 (8,) cpu 5.67 rss 3303972
+OK 15 (10,) cpu 9.16 rss 3691468
+OK 5 (3,) cpu 1.42 rss 2847032
+SPLIT 16 (10,) after 51s
+OK 5 (4,) cpu 11.81 rss 3965784
+OK 15 (1,) cpu 44.31 rss 7341916
+OK 5 (0,) cpu 27.33 rss 5526588
+OK 5 (7,) cpu 1.43 rss 2847144
+OK 5 (5,) cpu 13.36 rss 4098796
+OK 5 (6,) cpu 9.08 rss 3678484
+OK 5 (2,) cpu 36.5 rss 6655656
+OK 5 (8,) cpu 23.3 rss 5174288
+SPLIT 5 (1,) after 50s
+OK 28 (0,) cpu 22.58 rss 5074316
+OK 28 (3,) cpu 5.12 rss 3228844
+OK 28 (4,) cpu 1.56 rss 2847336
+OK 5 (10,) cpu 30.43 rss 5864796
+OK 5 (9,) cpu 31.72 rss 6076764
+OK 28 (7,) cpu 1.43 rss 2847140
+OK 28 (6,) cpu 7.64 rss 3523208
+OK 28 (2,) cpu 18.06 rss 4621916
+OK 28 (9,) cpu 12.49 rss 3998100
+OK 28 (8,) cpu 15.06 rss 4315832
+OK 28 (5,) cpu 21.12 rss 4948980
+SPLIT 28 (1,) after 52s
+OK 31 (4,) cpu 1.49 rss 2846940
+OK 31 (3,) cpu 23.06 rss 5198016
+OK 31 (2,) cpu 31.07 rss 6077220
+OK 31 (0,) cpu 38.96 rss 6868240
+OK 31 (7,) cpu 1.46 rss 2848952
+OK 31 (6,) cpu 13.0 rss 4090236
+OK 31 (5,) cpu 21.59 rss 4974624
+OK 31 (8,) cpu 7.58 rss 3502400
+OK 28 (10,) cpu 55.22 rss 8511628
+OK 25 (0,) cpu 5.4 rss 3254316
+OK 25 (3,) cpu 1.41 rss 2847024
+OK 31 (1,) cpu 51.38 rss 8022576
+OK 25 (1,) cpu 14.82 rss 4217240
+OK 25 (2,) cpu 10.55 rss 3826208
+OK 25 (4,) cpu 9.39 rss 3714396
+OK 25 (5,) cpu 7.52 rss 3484596
+OK 25 (8,) cpu 2.59 rss 2950284
+OK 25 (6,) cpu 4.55 rss 3174796
+OK 25 (9,) cpu 2.84 rss 2982416
+OK 31 (9,) cpu 30.67 rss 5951788
+OK 25 (7,) cpu 7.91 rss 3540664
+OK 31 (10,) cpu 26.92 rss 5554304
+OK 32 (3,) cpu 1.51 rss 2849208
+OK 25 (10,) cpu 6.81 rss 3405008
+OK 32 (4,) cpu 1.49 rss 2847224
+OK 32 (7,) cpu 14.53 rss 4221580
+OK 32 (2,) cpu 25.85 rss 5444944
+OK 32 (5,) cpu 26.99 rss 5629248
+SPLIT 32 (0,) after 51s
+OK 32 (8,) cpu 27.23 rss 5611920
+SPLIT 32 (1,) after 51s
+SPLIT 32 (6,) after 50s
+OK 21 (3,) cpu 1.43 rss 2847172
+OK 21 (4,) cpu 1.43 rss 2847140
+OK 21 (2,) cpu 12.97 rss 4116412
+OK 21 (0,) cpu 20.7 rss 4933096
+OK 21 (6,) cpu 8.94 rss 3676616
+OK 21 (7,) cpu 6.37 rss 3383624
+SPLIT 32 (9,) after 52s
+OK 21 (5,) cpu 21.68 rss 5018600
+SPLIT 32 (10,) after 51s
+OK 21 (9,) cpu 16.99 rss 4550904
+SPLIT 21 (1,) after 51s
+OK 29 (3,) cpu 3.13 rss 3026336
+OK 29 (4,) cpu 1.48 rss 2847048
+OK 21 (8,) cpu 42.1 rss 7174212
+OK 29 (0,) cpu 37.77 rss 6743732
+OK 21 (10,) cpu 44.95 rss 7422680
+OK 29 (5,) cpu 21.79 rss 4974300
+OK 29 (7,) cpu 9.74 rss 3741252
+SPLIT 29 (1,) after 52s
+OK 29 (2,) cpu 38.85 rss 6797492
+OK 12 (1, 0) cpu 1.47 rss 2849216
+OK 12 (1, 1) cpu 1.52 rss 2847180
+OK 12 (1, 2) cpu 4.94 rss 3224728
+OK 12 (1, 4) cpu 1.48 rss 2847276
+OK 29 (9,) cpu 16.48 rss 4449480
+OK 12 (1, 5) cpu 1.6 rss 2847196
+OK 12 (1, 3) cpu 8.71 rss 3643296
+OK 29 (6,) cpu 29.8 rss 5808524
+OK 12 (1, 6) cpu 1.52 rss 2847316
+OK 12 (1, 7) cpu 6.38 rss 3364756
+OK 29 (8,) cpu 27.78 rss 5635800
+OK 12 (1, 11) cpu 1.52 rss 2848936
+OK 12 (1, 12) cpu 1.48 rss 2847044
+OK 12 (1, 8) cpu 18.81 rss 4698896
+OK 12 (1, 10) cpu 24.52 rss 5257340
+OK 12 (1, 9) cpu 26.46 rss 5471772
+OK 29 (10,) cpu 45.9 rss 7532440
+OK 35 (2,) cpu 12.68 rss 4060536
+OK 35 (4,) cpu 11.13 rss 3875048
+OK 35 (7,) cpu 1.4 rss 2847276
+OK 35 (6,) cpu 11.16 rss 3902704
+OK 35 (3,) cpu 21.59 rss 4952236
+OK 35 (0,) cpu 41.77 rss 7094184
+OK 35 (5,) cpu 20.26 rss 4843848
+OK 44 (0,) cpu 8.6 rss 3622700
+SPLIT 35 (1,) after 52s
+OK 44 (3,) cpu 4.42 rss 3161376
+OK 44 (4,) cpu 3.16 rss 3026488
+OK 35 (9,) cpu 31.91 rss 6060356
+OK 35 (8,) cpu 35.48 rss 6473248
+OK 44 (7,) cpu 1.49 rss 2847268
+OK 44 (2,) cpu 19.75 rss 4775720
+OK 44 (5,) cpu 12.13 rss 3962432
+OK 44 (9,) cpu 6.04 rss 3320556
+OK 44 (6,) cpu 13.96 rss 4155904
+OK 44 (8,) cpu 12.1 rss 3952992
+OK 44 (1,) cpu 42.55 rss 7105656
+OK 42 (3,) cpu 1.51 rss 2847532
+OK 42 (4,) cpu 1.64 rss 2846656
+OK 44 (10,) cpu 19.9 rss 4764564
+OK 35 (10,) cpu 55.31 rss 8463992
+OK 42 (2,) cpu 16.18 rss 4410884
+OK 42 (7,) cpu 4.91 rss 3222908
+OK 42 (5,) cpu 24.12 rss 5182948
+OK 42 (8,) cpu 23.89 rss 5261456
+OK 12 (6, 0) cpu 1.49 rss 2847324
+SPLIT 42 (0,) after 51s
+OK 42 (9,) cpu 26.98 rss 5605572
+OK 12 (6, 2) cpu 1.57 rss 2847436
+OK 12 (6, 3) cpu 1.5 rss 2847392
+OK 12 (6, 4) cpu 1.51 rss 2846944
+OK 12 (6, 5) cpu 1.42 rss 2849600
+SPLIT 42 (1,) after 52s
+OK 12 (6, 1) cpu 6.1 rss 3347172
+OK 12 (6, 6) cpu 1.51 rss 2849528
+OK 12 (6, 7) cpu 1.51 rss 2847520
+OK 12 (6, 8) cpu 1.52 rss 2847440
+OK 12 (6, 9) cpu 1.57 rss 2849456
+OK 12 (6, 10) cpu 1.44 rss 2847512
+OK 12 (6, 12) cpu 1.46 rss 2847332
+OK 2 (1, 0) cpu 1.48 rss 2847484
+OK 2 (1, 1) cpu 1.55 rss 2847216
+OK 2 (1, 2) cpu 1.43 rss 2847316
+OK 2 (1, 4) cpu 1.48 rss 2847560
+OK 2 (1, 5) cpu 1.45 rss 2847368
+OK 2 (1, 6) cpu 1.46 rss 2847316
+SPLIT 42 (6,) after 51s
+OK 2 (1, 9) cpu 1.44 rss 2849460
+OK 2 (1, 7) cpu 20.04 rss 4824596
+OK 2 (1, 3) cpu 24.17 rss 5255304
+OK 2 (1, 11) cpu 1.44 rss 2847704
+OK 2 (1, 12) cpu 1.45 rss 2847620
+SPLIT 42 (10,) after 52s
+OK 16 (0, 0) cpu 1.4 rss 2847696
+OK 16 (0, 1) cpu 1.44 rss 2847588
+OK 16 (0, 2) cpu 1.58 rss 2849460
+OK 16 (0, 3) cpu 1.42 rss 2847248
+OK 16 (0, 4) cpu 1.49 rss 2847556
+OK 16 (0, 6) cpu 1.43 rss 2849792
+OK 16 (0, 7) cpu 1.49 rss 2847564
+OK 16 (0, 8) cpu 1.42 rss 2849524
+OK 16 (0, 9) cpu 1.55 rss 2847144
+OK 16 (0, 10) cpu 1.52 rss 2849436
+OK 16 (0, 11) cpu 1.45 rss 2847900
+OK 16 (1, 0) cpu 1.44 rss 2847540
+OK 2 (1, 10) cpu 31.63 rss 6028188
+OK 16 (1, 1) cpu 1.4 rss 2847612
+OK 16 (1, 2) cpu 1.56 rss 2847732
+OK 16 (1, 4) cpu 1.42 rss 2847684
+SPLIT 12 (6, 11) after 50s
+OK 16 (1, 5) cpu 1.46 rss 2847624
+OK 2 (1, 8) cpu 49.21 rss 7935420
+OK 16 (0, 5) cpu 28.13 rss 5613284
+OK 16 (1, 7) cpu 12.63 rss 4048136
+OK 16 (1, 9) cpu 1.54 rss 2847660
+OK 16 (1, 11) cpu 1.43 rss 2847700
+OK 16 (1, 12) cpu 1.48 rss 2847512
+OK 16 (10, 0) cpu 1.59 rss 2848088
+OK 16 (1, 6) cpu 21.95 rss 5001180
+OK 16 (0, 12) cpu 34.06 rss 6230892
+OK 16 (1, 3) cpu 30.75 rss 5976320
+OK 16 (10, 3) cpu 1.51 rss 2847728
+OK 16 (10, 4) cpu 1.45 rss 2849636
+OK 16 (10, 5) cpu 8.42 rss 3585824
+OK 16 (1, 8) cpu 28.64 rss 5755408
+OK 16 (10, 7) cpu 1.57 rss 2849776
+OK 16 (10, 8) cpu 1.48 rss 2847764
+OK 16 (10, 9) cpu 1.51 rss 2847500
+OK 16 (10, 6) cpu 12.6 rss 4050920
+OK 16 (10, 10) cpu 1.49 rss 2848092
+OK 16 (10, 11) cpu 1.49 rss 2847672
+OK 16 (10, 12) cpu 1.52 rss 2847548
+OK 5 (1, 0) cpu 1.5 rss 2847704
+OK 5 (1, 1) cpu 1.48 rss 2847484
+OK 5 (1, 2) cpu 1.65 rss 2846904
+OK 5 (1, 4) cpu 1.55 rss 2847812
+OK 5 (1, 5) cpu 1.54 rss 2847624
+OK 16 (10, 1) cpu 27.5 rss 5621028
+OK 5 (1, 6) cpu 1.67 rss 2846708
+OK 16 (1, 10) cpu 39.62 rss 6809960
+OK 5 (1, 3) cpu 9.74 rss 3738672
+OK 5 (1, 11) cpu 1.44 rss 2847928
+OK 5 (1, 9) cpu 7.86 rss 3512772
+OK 5 (1, 7) cpu 9.83 rss 3746920
+OK 5 (1, 12) cpu 1.55 rss 2847800
+OK 28 (1, 0) cpu 1.53 rss 2847780
+OK 28 (1, 1) cpu 1.48 rss 2847644
+OK 28 (1, 2) cpu 1.49 rss 2847688
+OK 28 (1, 5) cpu 1.45 rss 2847816
+OK 28 (1, 6) cpu 1.43 rss 2847660
+OK 28 (1, 3) cpu 4.91 rss 3214656
+OK 5 (1, 8) cpu 20.38 rss 4850884
+OK 28 (1, 9) cpu 1.55 rss 2847624
+OK 28 (1, 4) cpu 12.92 rss 4046316
+OK 28 (1, 11) cpu 1.51 rss 2847800
+OK 16 (10, 2) cpu 55.87 rss 8596520
+OK 28 (1, 12) cpu 1.46 rss 2847528
+OK 32 (0, 0) cpu 1.53 rss 2847940
+OK 32 (0, 1) cpu 1.51 rss 2847644
+OK 5 (1, 10) cpu 27.47 rss 5624300
+OK 28 (1, 8) cpu 14.72 rss 4202276
+OK 32 (0, 2) cpu 1.54 rss 2849476
+OK 32 (0, 3) cpu 1.51 rss 2847680
+OK 32 (0, 4) cpu 1.58 rss 2849788
+OK 32 (0, 6) cpu 1.54 rss 2849756
+OK 32 (0, 7) cpu 1.47 rss 2847808
+OK 32 (0, 8) cpu 1.48 rss 2847784
+OK 32 (0, 9) cpu 1.55 rss 2847628
+OK 32 (0, 10) cpu 1.5 rss 2847716
+OK 32 (0, 11) cpu 1.48 rss 2847672
+OK 28 (1, 7) cpu 22.19 rss 4998276
+OK 32 (1, 0) cpu 1.47 rss 2847624
+OK 32 (1, 1) cpu 1.57 rss 2847328
+OK 32 (1, 2) cpu 1.53 rss 2847584
+OK 28 (1, 10) cpu 18.22 rss 4614624
+OK 32 (1, 4) cpu 1.53 rss 2849756
+OK 32 (1, 5) cpu 1.49 rss 2847664
+OK 32 (1, 6) cpu 1.51 rss 2847944
+OK 32 (1, 9) cpu 1.44 rss 2847960
+OK 32 (0, 5) cpu 28.27 rss 5720456
+OK 32 (1, 11) cpu 1.39 rss 2847840
+OK 32 (1, 12) cpu 1.4 rss 2847928
+OK 32 (0, 12) cpu 32.71 rss 6170500
+OK 32 (1, 3) cpu 44.04 rss 7307340
+SPLIT 32 (1, 8) after 51s
+OK 32 (1, 7) cpu 49.98 rss 8067560
+OK 32 (6, 3) cpu 1.5 rss 2847952
+SPLIT 32 (1, 10) after 51s
+OK 32 (6, 4) cpu 1.47 rss 2847780
+OK 32 (6, 0) cpu 31.64 rss 6042588
+OK 32 (6, 5) cpu 1.62 rss 2847548
+OK 32 (6, 6) cpu 1.47 rss 2847712
+OK 32 (6, 7) cpu 1.46 rss 2847824
+OK 32 (6, 8) cpu 1.48 rss 2847736
+OK 32 (6, 10) cpu 1.46 rss 2847640
+OK 32 (6, 9) cpu 1.51 rss 2847956
+OK 32 (6, 12) cpu 1.46 rss 2847708
+OK 32 (9, 0) cpu 1.47 rss 2847620
+OK 32 (9, 1) cpu 1.46 rss 2847724
+OK 32 (9, 2) cpu 1.51 rss 2847772
+OK 32 (6, 2) cpu 17.95 rss 4575712
+OK 32 (9, 4) cpu 1.49 rss 2847752
+OK 32 (9, 7) cpu 1.47 rss 2849760
+OK 32 (9, 8) cpu 1.38 rss 2848044
+OK 32 (9, 9) cpu 1.4 rss 2847916
+SPLIT 32 (6, 1) after 51s
+OK 32 (9, 5) cpu 18.4 rss 4686664
+OK 32 (9, 11) cpu 1.48 rss 2847800
+OK 32 (9, 12) cpu 1.54 rss 2847212
+OK 32 (10, 0) cpu 1.63 rss 2847760
+OK 32 (9, 6) cpu 22.62 rss 5046020
+OK 32 (6, 11) cpu 30.1 rss 5925052
+OK 32 (10, 3) cpu 1.53 rss 2847784
+OK 32 (9, 10) cpu 19.37 rss 4757700
+OK 32 (10, 4) cpu 1.62 rss 2847564
+OK 32 (10, 6) cpu 1.55 rss 2846896
+OK 32 (10, 7) cpu 1.46 rss 2849756
+OK 32 (9, 3) cpu 31.48 rss 6010572
+OK 32 (10, 8) cpu 1.54 rss 2847876
+OK 32 (10, 9) cpu 1.44 rss 2847696
+OK 32 (10, 10) cpu 1.5 rss 2847908
+OK 32 (10, 11) cpu 1.43 rss 2847868
+OK 32 (10, 12) cpu 1.5 rss 2847612
+OK 21 (1, 0) cpu 1.5 rss 2847624
+OK 21 (1, 1) cpu 1.43 rss 2847704
+OK 21 (1, 2) cpu 1.54 rss 2847628
+OK 21 (1, 4) cpu 1.46 rss 2849700
+OK 21 (1, 5) cpu 1.44 rss 2847820
+OK 21 (1, 6) cpu 1.51 rss 2847760
+OK 21 (1, 3) cpu 8.05 rss 3554628
+OK 32 (10, 5) cpu 18.4 rss 4646884
+OK 21 (1, 9) cpu 1.68 rss 2847780
+OK 21 (1, 7) cpu 7.98 rss 3557092
+OK 32 (10, 1) cpu 25.31 rss 5347208
+OK 21 (1, 11) cpu 1.56 rss 2847804
+OK 21 (1, 12) cpu 1.54 rss 2849780
+OK 29 (1, 0) cpu 1.5 rss 2847788
+OK 21 (1, 8) cpu 9.04 rss 3669304
+OK 29 (1, 1) cpu 1.52 rss 2847688
+OK 29 (1, 2) cpu 1.47 rss 2847980
+OK 29 (1, 4) cpu 1.45 rss 2847928
+OK 29 (1, 5) cpu 1.53 rss 2847692
+OK 29 (1, 6) cpu 1.46 rss 2849820
+OK 29 (1, 9) cpu 1.44 rss 2847760
+OK 29 (1, 7) cpu 18.08 rss 4687716
+SPLIT 32 (10, 2) after 51s
+OK 29 (1, 11) cpu 1.49 rss 2847936
+OK 29 (1, 3) cpu 23.66 rss 5213424
+OK 29 (1, 12) cpu 1.5 rss 2847720
+OK 35 (1, 0) cpu 1.42 rss 2847916
+OK 35 (1, 1) cpu 1.52 rss 2848040
+OK 35 (1, 2) cpu 1.49 rss 2849692
+OK 35 (1, 4) cpu 1.49 rss 2849556
+OK 35 (1, 5) cpu 1.44 rss 2847664
+OK 35 (1, 6) cpu 1.63 rss 2847788
+OK 29 (1, 8) cpu 31.42 rss 6029552
+OK 35 (1, 9) cpu 1.56 rss 2847668
+OK 35 (1, 3) cpu 13.63 rss 4147600
+OK 35 (1, 11) cpu 1.56 rss 2848044
+OK 35 (1, 7) cpu 12.23 rss 3958624
+OK 35 (1, 8) cpu 11.42 rss 3913668
+OK 35 (1, 12) cpu 1.51 rss 2847772
+OK 42 (0, 0) cpu 1.49 rss 2847824
+OK 42 (0, 2) cpu 1.49 rss 2847872
+OK 42 (0, 3) cpu 1.44 rss 2847844
+OK 42 (0, 4) cpu 1.46 rss 2847848
+OK 21 (1, 10) cpu 53.55 rss 8328820
+OK 42 (0, 6) cpu 1.42 rss 2847728
+OK 42 (0, 7) cpu 1.48 rss 2847828
+OK 42 (0, 8) cpu 1.68 rss 2846212
+OK 42 (0, 9) cpu 1.77 rss 2848372
+OK 42 (0, 10) cpu 1.71 rss 2847952
+SPLIT 29 (1, 10) after 52s
+OK 42 (0, 11) cpu 1.53 rss 2845924
+OK 42 (1, 0) cpu 2.03 rss 2847784
+OK 42 (1, 1) cpu 1.95 rss 2847480
+OK 42 (1, 2) cpu 2.1 rss 2850164
+OK 42 (1, 4) cpu 2.09 rss 2848056
+OK 42 (0, 12) cpu 14.26 rss 3968016
+OK 42 (1, 6) cpu 1.5 rss 2847992
+OK 42 (0, 1) cpu 42.79 rss 6350572
+OK 42 (1, 5) cpu 26.35 rss 4705588
+OK 42 (1, 9) cpu 1.71 rss 2845880
+OK 35 (1, 10) cpu 67.73 rss 8598108
+OK 42 (1, 11) cpu 2.19 rss 2848052
+OK 42 (1, 8) cpu 23.17 rss 4567152
+OK 42 (0, 5) cpu 64.35 rss 7789792
+OK 42 (1, 12) cpu 2.08 rss 2847920
+OK 42 (6, 0) cpu 1.51 rss 2847872
+OK 42 (6, 2) cpu 2.12 rss 2847856
+OK 42 (6, 1) cpu 6.96 rss 3411616
+OK 42 (1, 7) cpu 47.49 rss 6538952
+OK 42 (1, 3) cpu 61.15 rss 7365612
+OK 42 (6, 5) cpu 2.13 rss 2849748
+OK 42 (6, 7) cpu 1.73 rss 2846832
+OK 42 (6, 8) cpu 2.12 rss 2847952
+OK 42 (6, 9) cpu 2.1 rss 2847852
+OK 42 (6, 4) cpu 11.27 rss 3567616
+OK 42 (6, 10) cpu 2.16 rss 2847500
+OK 42 (6, 11) cpu 1.48 rss 2848012
+OK 42 (6, 12) cpu 2.04 rss 2847808
+OK 42 (10, 0) cpu 1.48 rss 2847788
+OK 42 (10, 3) cpu 2.03 rss 2847700
+OK 42 (10, 4) cpu 1.5 rss 2847844
+OK 42 (6, 3) cpu 32.12 rss 5736156
+OK 42 (10, 1) cpu 16.1 rss 4416004
+OK 42 (10, 6) cpu 1.64 rss 2847960
+OK 42 (6, 6) cpu 26.75 rss 5411112
+OK 42 (10, 7) cpu 1.68 rss 2847552
+OK 42 (10, 8) cpu 1.6 rss 2847844
+OK 42 (10, 9) cpu 1.59 rss 2847684
+OK 42 (10, 5) cpu 14.57 rss 3872236
+OK 42 (10, 10) cpu 1.92 rss 2847888
+OK 42 (10, 11) cpu 1.57 rss 2824736
+OK 42 (10, 12) cpu 1.5 rss 2824484
+OK 12 (6, 11, 0) cpu 2.03 rss 2848068
+OK 12 (6, 11, 2) cpu 1.6 rss 2847984
+OK 12 (6, 11, 3) cpu 1.61 rss 2849324
+OK 42 (1, 10) cpu 58.59 rss 7737084
+OK 12 (6, 11, 4) cpu 1.61 rss 2848032
+OK 12 (6, 11, 6) cpu 1.49 rss 2847972
+OK 12 (6, 11, 5) cpu 1.68 rss 2847748
+OK 32 (1, 8, 0) cpu 1.5 rss 2848068
+OK 32 (1, 8, 1) cpu 1.66 rss 2847800
+OK 32 (1, 8, 4) cpu 1.49 rss 2848044
+OK 32 (1, 8, 2) cpu 1.83 rss 2847820
+OK 32 (1, 8, 5) cpu 1.67 rss 2848036
+OK 32 (1, 10, 0) cpu 1.57 rss 2837000
+OK 32 (1, 8, 6) cpu 1.97 rss 2835396
+OK 32 (1, 10, 1) cpu 1.45 rss 2848312
+OK 32 (1, 10, 2) cpu 1.98 rss 2847728
+OK 32 (1, 10, 4) cpu 1.56 rss 2848040
+OK 32 (1, 10, 5) cpu 1.55 rss 2847880
+OK 32 (1, 10, 6) cpu 2.07 rss 2848016
+OK 32 (6, 1, 1) cpu 1.58 rss 2847868
+OK 32 (6, 1, 2) cpu 2.12 rss 2847944
+OK 32 (6, 1, 3) cpu 2.13 rss 2848068
+OK 32 (6, 1, 4) cpu 2.2 rss 2850236
+OK 42 (10, 2) cpu 50.58 rss 7625160
+OK 32 (6, 1, 5) cpu 2.09 rss 2847864
+OK 32 (6, 1, 6) cpu 1.46 rss 2846128
+OK 32 (10, 2, 0) cpu 2.1 rss 2847944
+SPLIT 12 (6, 11, 1) after 58s
+OK 32 (10, 2, 3) cpu 1.5 rss 2848300
+OK 32 (10, 2, 4) cpu 1.63 rss 2848160
+OK 32 (10, 2, 5) cpu 2.07 rss 2850024
+SPLIT 32 (1, 8, 3) after 60s
+OK 32 (10, 2, 6) cpu 1.68 rss 2847896
+OK 29 (1, 10, 0) cpu 1.69 rss 2847816
+SPLIT 32 (1, 10, 3) after 58s
+OK 29 (1, 10, 1) cpu 1.5 rss 2847976
+OK 29 (1, 10, 2) cpu 1.91 rss 2846828
+OK 29 (1, 10, 4) cpu 2.05 rss 2847976
+OK 29 (1, 10, 5) cpu 1.65 rss 2848016
+SPLIT 32 (6, 1, 0) after 59s
+OK 29 (1, 10, 6) cpu 1.6 rss 2847908
+OK 12 (6, 11, 1, 1) cpu 1.55 rss 2847960
+OK 32 (10, 2, 1) cpu 43.5 rss 6745480
+OK 12 (6, 11, 1, 2) cpu 2.06 rss 2847972
+OK 12 (6, 11, 1, 3) cpu 1.54 rss 2848080
+OK 12 (6, 11, 1, 4) cpu 1.52 rss 2848140
+OK 32 (1, 8, 3, 0) cpu 1.91 rss 2847996
+OK 32 (1, 8, 3, 3) cpu 1.49 rss 2847992
+OK 32 (1, 8, 3, 2) cpu 2.07 rss 2848080
+OK 32 (1, 10, 3, 0) cpu 1.53 rss 2848352
+OK 32 (1, 8, 3, 4) cpu 1.92 rss 2848024
+OK 32 (1, 10, 3, 1) cpu 1.43 rss 2848028
+SPLIT 32 (10, 2, 2) after 55s
+OK 32 (1, 10, 3, 3) cpu 2.06 rss 2848068
+OK 32 (1, 10, 3, 4) cpu 1.54 rss 2847896
+OK 32 (6, 1, 0, 0) cpu 1.44 rss 2848132
+OK 32 (6, 1, 0, 2) cpu 1.5 rss 2848272
+OK 32 (6, 1, 0, 3) cpu 1.49 rss 2848164
+OK 32 (6, 1, 0, 4) cpu 1.52 rss 2848012
+OK 32 (10, 2, 2, 0) cpu 1.43 rss 2848384
+OK 32 (10, 2, 2, 1) cpu 1.39 rss 2848056
+SPLIT 29 (1, 10, 3) after 52s
+OK 32 (10, 2, 2, 3) cpu 1.43 rss 2849136
+OK 32 (10, 2, 2, 4) cpu 1.42 rss 2849100
+SPLIT 12 (6, 11, 1, 0) after 52s
+OK 29 (1, 10, 3, 0) cpu 1.46 rss 2849196
+OK 29 (1, 10, 3, 1) cpu 1.44 rss 2849332
+OK 29 (1, 10, 3, 3) cpu 1.44 rss 2851064
+SPLIT 32 (1, 8, 3, 1) after 51s
+OK 29 (1, 10, 3, 4) cpu 1.42 rss 2849144
+OK 12 (6, 11, 1, 0, 0) cpu 1.48 rss 2848836
+OK 12 (6, 11, 1, 0, 1) cpu 1.42 rss 2849192
+OK 32 (1, 8, 3, 1, 0) cpu 1.45 rss 2849224
+SPLIT 32 (1, 10, 3, 2) after 51s
+OK 32 (1, 8, 3, 1, 1) cpu 1.49 rss 2851024
+OK 32 (1, 10, 3, 2, 0) cpu 1.5 rss 2849360
+OK 32 (1, 10, 3, 2, 1) cpu 1.51 rss 2851028
+SPLIT 32 (6, 1, 0, 1) after 52s
+OK 32 (6, 1, 0, 1, 0) cpu 1.54 rss 2849164
+SPLIT 32 (10, 2, 2, 2) after 50s
+OK 32 (6, 1, 0, 1, 2) cpu 1.58 rss 2849012
+SPLIT 29 (1, 10, 3, 2) after 52s
+OK 32 (10, 2, 2, 2, 1) cpu 1.47 rss 2851300
+OK 32 (10, 2, 2, 2, 2) cpu 1.39 rss 2849204
+FAIL 12 (6, 11, 1, 0, 2)
+OK 29 (1, 10, 3, 2, 0) cpu 1.51 rss 2849164
+OK 29 (1, 10, 3, 2, 1) cpu 1.51 rss 2849000
+FAIL 32 (1, 8, 3, 1, 2)
+FAIL 32 (1, 10, 3, 2, 2)
+FAIL 32 (6, 1, 0, 1, 1)
+FAIL 32 (10, 2, 2, 2, 0)
+FAIL 29 (1, 10, 3, 2, 2)
+DONE pieces 471 total search cpu (minus import) 4079 s max piece cpu 67.73 max rss 8771020
+per bucket {2: 354, 5: 242, 12: 284, 15: 94, 16: 407, 18: 129, 21: 238, 25: 58, 28: 213, 29: 291, 31: 232, 32: 501, 35: 329, 42: 578, 44: 129}
+pieces >8s: 161

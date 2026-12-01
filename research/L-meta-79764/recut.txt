@@ -1,0 +1,74 @@
+L-meta-79764 re-cut data (measured 2026-12-01 on our machine; engine = definitions of merged L_meta_45600; all checks are decide +kernel)
+
+BUCKET ID.  In BinarySearch.chk / binaryCheck2 the argument H is a 45-bit mask. A first binary gate with operands a, b is searched
+only if bit ((sig a + sig b) mod 45) of H is set (def hb, def pairsC), where sig x_i = rawP[i] &&& mz 0. At the top level the operands
+are two of the six inputs, so a bucket = an unordered input pair; the gate's operation is NOT part of the id (argument P selects it:
+d = false is AND, d = true is OR).
+  (x0,x1)=32 (x0,x2)=16 (x0,x3)=35 (x0,x4)=42 (x0,x5)=29 (x1,x2)=2 (x1,x3)=21 (x1,x4)=28 (x1,x5)=15
+  (x2,x3)=5 (x2,x4)=12 (x2,x5)=44 (x3,x4)=31 (x3,x5)=18 (x4,x5)=25
+The other 30 ids (0 1 3 4 6 7 8 9 10 11 13 14 17 19 20 22 23 24 26 27 30 33 34 36 37 38 39 40 41 43) are hit by no input pair.
+LIGHT BUCKETS: one declaration, 0.2 s kernel:  BinarySearch.chk [] (pr cut3 0) 0 13 0 13152496021467 1 = false
+  (13152496021467 = sum of 2^r over the 30 unused ids; mFull [(13152496021467,1),(H_heavy,0)] = true also checks in < 0.1 s).
+SECOND GATE: binaryCheck2 rk P M P2 ... calls P2 d x y on the second gate, d its operation, x,y the sig words of its operands, which are
+two of the seven wires x0..x5, g (g = output of the first gate). Wire residues mod 1000003 (all 36 distinct):
+  x0 445830  x1 853966  x2 778188  x3 118539  x4 354147  x5 114961
+  g = AND / OR of the pair: (x0,x1) 318238/981558  (x0,x2) 661988/562030  (x0,x3) 361717/202652  (x0,x4) 906791/893189  (x0,x5) 928840/631954
+    (x1,x2) 315130/317021  (x1,x3) 3307/969198  (x1,x4) 558594/649519  (x1,x5) 301659/667268  (x2,x3) 478021/418706
+    (x2,x4) 604250/528085  (x2,x5) 545120/348029  (x3,x4) 458555/14131  (x3,x5) 168292/65208  (x4,x5) 228013/241095
+A piece is one declaration
+  BinarySearch.binaryCheck2 rkDef P false P2 [] (pr cut3 0) 0 13 0 (2 ^ id) 1 = false
+with P = (fun _ => true) or (fun d => d == op0), and P2 = fun d x y => [(d == op1) &&] ((x % 1000003 == a && y % 1000003 == b) || (x % 1000003 == b && y % 1000003 == a)).
+A second-gate class is split by op1, and then by op0, only where the unsplit piece exceeded 4.7 GB of anonymous memory.
+PER-BUCKET EXTRAS (all < 0.2 s kernel each): the unary piece  binaryCheck2 rkDef (fun _ => true) true (fun _ _ _ => false) ... (2 ^ id) 1 = false,
+and the leftover class (second gate not on two distinct wires of the seven), which is empty for every bucket.
+
+PER-BUCKET (kernel s = decide +kernel time on our machine, import time removed; pieces = separate declarations)
+  first gate on (x0,x1): bucket id 32   822 s  32 pieces  largest piece 53 s  peak RSS 8.29 GB
+  first gate on (x0,x4): bucket id 42   513 s  25 pieces  largest piece 44 s  peak RSS 6.97 GB
+  first gate on (x0,x2): bucket id 16   453 s  23 pieces  largest piece 43 s  peak RSS 6.83 GB
+  first gate on (x1,x2): bucket id  2   392 s  22 pieces  largest piece 36 s  peak RSS 6.06 GB
+  first gate on (x0,x5): bucket id 29   382 s  22 pieces  largest piece 49 s  peak RSS 6.90 GB
+  first gate on (x2,x4): bucket id 12   370 s  24 pieces  largest piece 43 s  peak RSS 7.23 GB
+  first gate on (x0,x3): bucket id 35   348 s  23 pieces  largest piece 38 s  peak RSS 6.29 GB
+  first gate on (x2,x3): bucket id  5   268 s  21 pieces  largest piece 28 s  peak RSS 5.38 GB
+  first gate on (x1,x3): bucket id 21   262 s  23 pieces  largest piece 30 s  peak RSS 5.78 GB
+  first gate on (x3,x4): bucket id 31   259 s  21 pieces  largest piece 29 s  peak RSS 5.22 GB
+  first gate on (x1,x4): bucket id 28   235 s  21 pieces  largest piece 30 s  peak RSS 5.38 GB
+  first gate on (x3,x5): bucket id 18   147 s  21 pieces  largest piece 20 s  peak RSS 4.64 GB
+  first gate on (x2,x5): bucket id 44   139 s  21 pieces  largest piece 25 s  peak RSS 5.09 GB
+  first gate on (x1,x5): bucket id 15   107 s  21 pieces  largest piece 27 s  peak RSS 5.29 GB
+  first gate on (x4,x5): bucket id 25    53 s  21 pieces  largest piece 10 s  peak RSS 3.84 GB
+  TOTAL 4750 s in 341 pieces
+
+PROPOSED CASES, variant A (each case file imports L_meta_45600; target <= 450 s of case kernel time):
+  case  1: 404 s :: (x0,x1) second gate reads {x0,x2} {x0,x4} {x0,g} {x1,g} {x2,x3} {x3,x4} {x4,g} {x1,x3} {x5,g}   [declare the piece OR(x0,x1) then OR(x0,x2) first: 52 s, the 2nd heaviest in memory]
+  case  2: 418 s :: (x0,x1) second gate reads {x0,x1} {x0,x3} {x0,x5} {x1,x2} {x1,x4} {x1,x5} {x2,x4} {x2,x5} {x2,g} {x3,x5} {x3,g} {x4,x5}   [declare the piece OR(x0,x1) then OR(x2,x4) first: 54 s, the heaviest in memory]
+  case  3: 395 s, 20 pieces, largest 41 s, peak RSS 6.51 GB :: (x0,x2) second gate reads {x0,x1} {x0,x2} {x0,x3} {x0,x5} {x0,g} {x1,x2} {x1,x3} {x1,x4} {x1,x5} {x1,g} {x2,x3} {x2,x4} {x2,x5} {x2,g} {x3,x4} {x3,x5} {x3,g} {x4,x5} {x4,g} {x5,g}
+  case  4: 445 s, 43 pieces, largest 36 s, peak RSS 6.06 GB :: (x1,x2) whole bucket + (x4,x5) whole bucket
+  case  5: 440 s, 25 pieces, largest 49 s, peak RSS 6.90 GB :: (x0,x5) whole bucket + (x0,x2) second gate reads {x0,x4}
+  case  6: 370 s, 24 pieces, largest 43 s, peak RSS 7.23 GB :: (x2,x4) whole bucket
+  case  7: 348 s, 23 pieces, largest 38 s, peak RSS 6.29 GB :: (x0,x3) whole bucket
+  case  8: 336 s, 14 pieces, largest 44 s, peak RSS 6.97 GB :: (x0,x4) second gate reads {x0,x1} {x0,x3} {x0,x4} {x0,x5} {x1,x4} {x1,x5} {x1,g} {x2,x3} {x2,x5} {x2,g} {x3,x4} {x3,g} {x4,x5} {x5,g}
+  case  9: 415 s, 42 pieces, largest 28 s, peak RSS 5.38 GB :: (x2,x3) whole bucket + (x3,x5) whole bucket
+  case 10: 368 s, 44 pieces, largest 30 s, peak RSS 5.78 GB :: (x1,x3) whole bucket + (x1,x5) whole bucket
+  case 11: 398 s, 42 pieces, largest 29 s, peak RSS 5.22 GB :: (x3,x4) whole bucket + (x2,x5) whole bucket
+  case 12: 412 s, 32 pieces, largest 38 s, peak RSS 6.26 GB :: (x1,x4) whole bucket + (x0,x4) second gate reads {x0,x2} {x0,g} {x1,x2} {x1,x3} {x2,x4} {x3,x5} {x4,g}
+  (every (first-gate pair, second-gate operand pair) class appears in exactly one case: checked)
+
+SECOND-GATE TABLE (seconds per class; columns = unordered operand pair of the second gate; g = output of the first gate)
+  pair     x01   x02   x03   x04   x05   x0g   x12   x13   x14   x15   x1g   x23   x24   x25   x2g   x34   x35   x3g   x45   x4g   x5g
+  x0x1     21    76    33    68    18     1    28    49    30    24     0    52    92    17    52    68    32    50    22    52    38
+  x0x2      8     7    37    58    17     0    27    41    27    12    25    12    38     7     1    30    18    21    15    34    14
+  x0x3     12     6     7    38    12     0    38    14    29    13    23    11    58     8    22    11     9     0     9    20     8
+  x0x4     17     6    11    43    19     0    50    47    24    15    35    37    49    10    44    17    25    37    14     1    14
+  x0x5     32    29     4    30     4     0    35    27    31    10    15    17    66    11    11    17    13     8    11    11     0
+  x1x2      8     8    10    20     3    53    22    25    21    18     0    19    34    10     0    36    35    22    16    21     9
+  x1x3      9    10     6    13     3    29     5     7    21    15     0     7    52    13    13     8    11     0    11    16    13
+  x1x4     10     9     6     6     3    30     4     4     9    11     0    24    18    11    18    13    21    14     9     1    14
+  x1x5      7     5     3     6     0     8     3     2     2     3     0     8    27     1     4     9     3     7     2     6     0
+  x2x3     24     8     8    17     3    19     9    10    13     4    19     9    28    10     1    20    13     0    13    20    18
+  x2x4     23     5    10     6     3    50     5     8     6     5    31     6    26    17     0    18    36    64    18     1    32
+  x2x5     20     9     3    16     0     5     7     3     7     5     5     1    11     1     0    25     2     8     1     9     0
+  x3x4     24     7     7    18     8    29    16    11     7     6    18     5    15     4    19    13    21     0    13     0    18
+  x3x5     20    11     4    12     0    11     4     3     5     1    12     2    17     1    20     1     9     1     4    11     0
+  x4x5      6     3     1     4     0     5     2     1     1     0     6     1     3     0    10     0     0     7     1    -0    -0

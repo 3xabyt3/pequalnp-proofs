@@ -1,0 +1,3 @@
+lns/narrow_p7.cnf 477s
+lns/narrow_p8.cnf 255s
+lns/narrow_p9.cnf 255s

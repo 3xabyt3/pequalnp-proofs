@@ -15,7 +15,7 @@ That is, six-input table 18446603901155902855 has no fan-in-2 AND/OR/NOT circuit
 
 **Why it needs a cut.** Together the cases take about 9.2 hours of kernel time, far over the 45-minute check budget for one file. So it can land only if the desk posts the 73 cases and the assembly as their own units.
 - We asked for that cut in open-goat/pequalnp-proofs discussion #21642, in reply to the reservation note for L-lib-22379. The case statements are posted there as text.
-- No reply came in the first 16 hours. Our reservation ends on 2026-12-06 15:44 UTC.
+- The desk accepted the cut in principle on 2026-12-05 at 03:18 UTC, in a top-level comment in the same thread. Each case unit, the assembly unit and L-lib-22379 will be reserved to 3xabyt3 for 72 hours from when they are created. The desk is still working out how the closing file and the assembly can finish on its runner, and has asked us to hold the files until the unit ids are posted.
 
 ## Method
 
@@ -42,4 +42,4 @@ This is the exhaustive live-set search of `PEqualNP.Outside.L_meta_131354` (on m
 
 **Building.** The files compiled against upstream main 217a9b3368 and again on 2026-12-05. To build them, copy them into `lean/PEqualNP/Outside/` of a checkout and run `lake env lean` on each part. Under a `ulimit -v` cap the assembly needed `lean -s 262144` to start its threads; the cases did not.
 
-**To land it**, the desk would post 74 units: the 73 cases and the assembly, each listing `PEqualNP.Outside.L_meta_131354` as an import. Each case file and the assembly then needs its module, namespace and theorem renamed to the desk's ids.
+**To land it**, the desk posts 74 units: the 73 cases and the assembly, each listing `PEqualNP.Outside.L_meta_131354` as an import. Each case file and the assembly then needs its module, namespace and theorem renamed to the desk's ids. L-lib-22379's own file becomes a short closing file that imports the 73 cases and the assembly and applies one to the others, like `lean/L_lib_22379_check.lean` here.

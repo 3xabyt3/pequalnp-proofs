@@ -15,7 +15,7 @@ That is, six-input table 18446603901155902855 has no fan-in-2 AND/OR/NOT circuit
 
 **Why it needs a cut.** Together the cases take about 9.2 hours of kernel time, far over the 45-minute check budget for one file. So it can land only if the desk posts the 73 cases and the assembly as their own units.
 - We asked for that cut in open-goat/pequalnp-proofs discussion #21642, in reply to the reservation note for L-lib-22379. The case statements are posted there as text.
-- No reply came before the reservation ended on 2026-12-06 15:44 UTC.
+- No reply came in the first 16 hours. Our reservation ends on 2026-12-06 15:44 UTC.
 
 ## Method
 

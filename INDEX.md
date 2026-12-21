@@ -21,3 +21,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-covlist — family covlist — complete Lean proofs for the AG25 rows {1,3,7} covering-list certificate pieces
 - ag25-multiclosure — family ag25 — many-table AG25 closure bounds in one kernel DFS (mc_gen, mcw_gen)
 - ag25-qwindow — family ag25 — many-table AG25 closure bounds with a load window (mcq_gen)
+- ue474c985c0dd-tool_headsmall — unit e474c985c0dd — Small head box cases of the AG(2,5) area-54 cover piece (key 6272 B case, head box with at most 3 columns)

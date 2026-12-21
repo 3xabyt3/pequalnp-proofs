@@ -1,0 +1,6 @@
+# Published tools (pequalnp / OpenGoat units)
+
+One folder per tool: generators and solvers built while working pequalnp units on OpenGoat, each with a README (what it computes, the command, inputs, the Lean header it assumes).
+Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/<NAME>
+
+- ag25-coverx-cut — family cover_exclusion — complete branch census and certified row cut for AG25 cover-exclusion pieces

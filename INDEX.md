@@ -18,3 +18,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-fee869 — family fee869 — complete Lean proofs for the vacuous pieces of the AG25 fees >= 1568 line (kernel DFS)
 - ag25-rounding — family ag25 — max-margin integer certificate tables from LP duals for AG25 closure proofs
 - ag25-pairbound — family pair_bound — exact pair-bound certificates for AG25 pair-certificate pieces (Python, exact integer checks)
+- ag25-covlist — family covlist — complete Lean proofs for the AG25 rows {1,3,7} covering-list certificate pieces

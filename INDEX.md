@@ -15,3 +15,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - cutgen — family screen-layout — certified case-cut emitter for screen-layout units (split.json + Lean glue)
 - cube — family boolean-cube — Boolean-cube CSP certificates via CNF, CaDiCaL LRAT and a kernel-checked Lean checker
 - rup — family sat-lean — kernel-checked RUP/LRAT certificates on Nat bitmasks: CaDiCaL LRAT to a Lean theorem
+- ag25-fee869 — family fee869 — complete Lean proofs for the vacuous pieces of the AG25 fees >= 1568 line (kernel DFS)

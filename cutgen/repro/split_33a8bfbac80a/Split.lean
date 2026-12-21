@@ -1,0 +1,81 @@
+import Mathlib
+
+theorem OG.Split.S8770a68bed05ce291f21677056edc779 : (let I := Fin 3
+let V := I → ℤ
+let M := I → I → ℤ
+let L := Option (Fin 3) × Bool
+let fit := fun (A : L → M) (r p : Fin 3 → ℕ) =>
+  ∃ u v : V, (∀ i j, A (none,true) i j = A (none,false) i j + u i * v j) ∧
+  ∀ c, ∃ (a b : Fin 2 → V) (h : Fin 2 → ℤ), ∀ i j,
+    A (some c,false) i j = A (none,false) i j + (∑ k : Fin 2, if k.val < r c then a k i * b k j else 0) ∧
+    A (some c,true) i j = A (some c,false) i j +
+      (u i + ∑ k : Fin 2, if p c ≤ k.val ∧ k.val < r c then h k * a k i else 0) *
+      (v j + ∑ k : Fin 2, if k.val < p c then h k * b k j else 0)
+let run := fun (A : L → M) (x : V) (w : List L) => w.foldl (fun t e i => ∑ j, A e i j * t j) x
+let out := fun (P : I → Fin 2 → V) (c : I) (u : V) (k : Fin 2) => ∑ i, P c k i * u i
+¬ ∃ (A B : L → M) (x y : V) (P Q : I → Fin 2 → V),
+  (∀ i j, A (none,false) i j = 0) ∧
+  fit A ![1,1,1] ![1,1,0] ∧ fit B ![1,1,1] ![1,0,0] ∧
+  (∀ w : List L, (w.filter fun e => e.1.isNone).length ≤ 1 → w.length ≤ 2 → ∀ c : Fin 3,
+    let clean := ∀ e ∈ w, e.2 = true ∨ e.1 = some c
+    let score := ∑ k : Fin 2, out P c (run A x w) k * out Q c (run B y w) k
+    (¬ clean → score = 0) ∧ (clean → score ≠ 0)) ∧ ¬(x = 0 ∨ y = 0)) → (let I := Fin 3
+let V := I → ℤ
+let M := I → I → ℤ
+let L := Option (Fin 3) × Bool
+let fit := fun (A : L → M) (r p : Fin 3 → ℕ) =>
+  ∃ u v : V, (∀ i j, A (none,true) i j = A (none,false) i j + u i * v j) ∧
+  ∀ c, ∃ (a b : Fin 2 → V) (h : Fin 2 → ℤ), ∀ i j,
+    A (some c,false) i j = A (none,false) i j + (∑ k : Fin 2, if k.val < r c then a k i * b k j else 0) ∧
+    A (some c,true) i j = A (some c,false) i j +
+      (u i + ∑ k : Fin 2, if p c ≤ k.val ∧ k.val < r c then h k * a k i else 0) *
+      (v j + ∑ k : Fin 2, if k.val < p c then h k * b k j else 0)
+let run := fun (A : L → M) (x : V) (w : List L) => w.foldl (fun t e i => ∑ j, A e i j * t j) x
+let out := fun (P : I → Fin 2 → V) (c : I) (u : V) (k : Fin 2) => ∑ i, P c k i * u i
+¬ ∃ (A B : L → M) (x y : V) (P Q : I → Fin 2 → V),
+  ¬(∀ i j, A (none,false) i j = 0) ∧
+  fit A ![1,1,1] ![1,1,0] ∧ fit B ![1,1,1] ![1,0,0] ∧
+  (∀ w : List L, (w.filter fun e => e.1.isNone).length ≤ 1 → w.length ≤ 2 → ∀ c : Fin 3,
+    let clean := ∀ e ∈ w, e.2 = true ∨ e.1 = some c
+    let score := ∑ k : Fin 2, out P c (run A x w) k * out Q c (run B y w) k
+    (¬ clean → score = 0) ∧ (clean → score ≠ 0)) ∧ ¬(x = 0 ∨ y = 0)) → (let I := Fin 3
+let V := I → ℤ
+let M := I → I → ℤ
+let L := Option (Fin 3) × Bool
+let fit := fun (A : L → M) (r p : Fin 3 → ℕ) =>
+  ∃ u v : V, (∀ i j, A (none,true) i j = A (none,false) i j + u i * v j) ∧
+  ∀ c, ∃ (a b : Fin 2 → V) (h : Fin 2 → ℤ), ∀ i j,
+    A (some c,false) i j = A (none,false) i j + (∑ k : Fin 2, if k.val < r c then a k i * b k j else 0) ∧
+    A (some c,true) i j = A (some c,false) i j +
+      (u i + ∑ k : Fin 2, if p c ≤ k.val ∧ k.val < r c then h k * a k i else 0) *
+      (v j + ∑ k : Fin 2, if k.val < p c then h k * b k j else 0)
+let run := fun (A : L → M) (x : V) (w : List L) => w.foldl (fun t e i => ∑ j, A e i j * t j) x
+let out := fun (P : I → Fin 2 → V) (c : I) (u : V) (k : Fin 2) => ∑ i, P c k i * u i
+¬ ∃ (A B : L → M) (x y : V) (P Q : I → Fin 2 → V),
+  fit A ![1,1,1] ![1,1,0] ∧ fit B ![1,1,1] ![1,0,0] ∧
+  (∀ w : List L, (w.filter fun e => e.1.isNone).length ≤ 1 → ∀ c : Fin 3,
+    let clean := ∀ e ∈ w, e.2 = true ∨ e.1 = some c
+    let score := ∑ k : Fin 2, out P c (run A x w) k * out Q c (run B y w) k
+    (¬ clean → score = 0) ∧ (w.length ≤ 3 → clean → score ≠ 0)) ∧ ¬(x = 0 ∨ y = 0)) := by
+  intro h1 h2
+  dsimp only at h1 h2 ⊢
+  rintro ⟨A, B, x, y, P, Q, q1, q2, hw, q4⟩
+  by_cases hc1 : ∀ i j, A (none,false) i j = 0
+  · refine h1 ⟨A, B, x, y, P, Q, hc1, q1, q2, ?_, q4⟩
+    intro w a0 hl
+    have h := hw w a0
+    first
+    | exact h
+    | (intro c; exact ⟨(h c).1, fun hg => (h c).2 (by omega) hg⟩)
+    | (intro c; exact ⟨(h c).1, (h c).2 (by omega)⟩)
+    | (intro c; exact (h c).2 (by omega))
+    | (intros; simp_all)
+  · refine h2 ⟨A, B, x, y, P, Q, hc1, q1, q2, ?_, q4⟩
+    intro w a0 hl
+    have h := hw w a0
+    first
+    | exact h
+    | (intro c; exact ⟨(h c).1, fun hg => (h c).2 (by omega) hg⟩)
+    | (intro c; exact ⟨(h c).1, (h c).2 (by omega)⟩)
+    | (intro c; exact (h c).2 (by omega))
+    | (intros; simp_all)

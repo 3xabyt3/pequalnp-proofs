@@ -1,0 +1,5 @@
+{"_doc": "screen statements known FALSE (refuted on the hub) or TRUE; key = gauge-canonical spec (x/y coordinate conditions dropped: GL(3,Z) conjugation moves any primitive x to any e_j). Add rows when the hub refutes a screen statement.",
+ "false": [
+  {"id": "ebcec60d50d2", "why": "refuted on the hub 2026-12-15 (layout 38 forward, A(none,false) != 0, x 0 = 0, words <= 3)",
+   "key": "A[2, 1, 0][1, 1, 0]|B[0, 1, 2][0, 0, 1]|p2|rev=False|rej=3|acc=3|l3nb=False|extras=[('N', 'A', 'nz')]|det={}|minor=[]"}
+ ]}

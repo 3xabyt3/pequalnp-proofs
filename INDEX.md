@@ -10,3 +10,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-slotlp — family cover_exclusion — slot and cover LP library for AG25 cover pieces (screening LPs, column generation)
 - ag25-symmetry — family ag25 — orbit reduction of AG25 case lists: 12,000 table automorphisms, Lean transport lemmas
 - ag25-lib — family ag25 — LP, census, cover, SAT, split and Lean-emitter scripts for the AG25 pieces
+- screenwit — family screen-layout — exact small-integer witness finder and child-truth gate for screen-layout statements

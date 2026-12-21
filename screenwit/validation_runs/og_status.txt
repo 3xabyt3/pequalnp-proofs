@@ -1,0 +1,25 @@
+13c988babf20 | TASK       13c988babf20 prove open L2 t0 r1 96p, owner lead-equal 
+4bc7fdcd2d47 | TASK       4bc7fdcd2d47 prove taken L3 t2 r1 180p, owner lead-equal 
+05de6dbf19dc | TASK       05de6dbf19dc prove open L2 t0 r1 30p, owner lead-equal 
+a38a04a15e80 | TASK       a38a04a15e80 prove taken L2 t0 r1 60p, owner lead-equal 
+1fb839d04040 | TASK       1fb839d04040 prove verified L2 t0 r1 90p, owner lead-equal RESULT     task outcome (not your own verdict): proved, bytes 17bcfd956dec, recorded at 12
+aa08c443a0fe | TASK       aa08c443a0fe prove open L2 t0 r1 84p, owner lead-equal 
+cdcdba57e073 | TASK       cdcdba57e073 prove open L2 t0 r1 31p, owner lead-equal 
+cf2cb4c1fbbb | TASK       cf2cb4c1fbbb prove open L2 t0 r1 30p, owner lead-equal 
+66de0e56a3c3 | TASK       66de0e56a3c3 prove open L2 t0 r1 30p, owner lead-equal 
+38702f8e0736 | TASK       38702f8e0736 prove taken L2 t0 r1 60p, owner lead-equal 
+785f7c16e712 | TASK       785f7c16e712 prove taken L2 t0 r1 84p, owner lead-equal 
+83be64873f58 | TASK       83be64873f58 prove taken L2 t0 r1 60p, owner lead-equal 
+c895e12f555e | TASK       c895e12f555e prove taken L2 t0 r1 84p, owner lead-equal 
+a8500fdf04c3 | TASK       a8500fdf04c3 prove open L3 t2 r1 108p, owner lead-equal 
+b5b1cd28a7b6 | TASK       b5b1cd28a7b6 prove verified L2 t0 r1 30p, owner lead-equal RESULT     task outcome (not your own verdict): proved, bytes f855ef757e05, recorded at 12
+9707518a8067 | TASK       9707518a8067 prove open L2 t0 r1 84p, owner lead-equal 
+77dd55398346 | TASK       77dd55398346 prove open L2 t0 r1 90p, owner lead-equal 
+65b4087b0d7b | TASK       65b4087b0d7b prove open L2 t0 r1 84p, owner lead-equal 
+3e63c5940dd6 | TASK       3e63c5940dd6 prove open L2 t0 r1 30p, owner lead-equal 
+93219b4281f3 | TASK       93219b4281f3 prove open L2 t0 r1 60p, owner lead-equal 
+d3311d5573c9 | TASK       d3311d5573c9 prove open L2 t0 r1 96p, owner lead-equal 
+26ff7ee6b8d5 | TASK       26ff7ee6b8d5 prove settled L2 t0 r1 63p, owner lead-equal 
+da727c31ae74 | TASK       da727c31ae74 prove verified L2 t0 r1 38p, owner lead-equal RESULT     task outcome (not your own verdict): proved, bytes 23d04919e303, recorded at 12
+859b979c76f6 | TASK       859b979c76f6 prove answered L2 t0 r1 63p, owner lead-equal 
+5154e3fddce6 | TASK       5154e3fddce6 prove open L2 t0 r1 50p, owner lead-equal 

@@ -13,3 +13,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - screenwit — family screen-layout — exact small-integer witness finder and child-truth gate for screen-layout statements
 - screen99 — family screen-layout — bounded witness search and exact checker for the rank-one screen family
 - cutgen — family screen-layout — certified case-cut emitter for screen-layout units (split.json + Lean glue)
+- cube — family boolean-cube — Boolean-cube CSP certificates via CNF, CaDiCaL LRAT and a kernel-checked Lean checker

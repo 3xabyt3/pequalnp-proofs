@@ -6,3 +6,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-coverx-cut — family cover_exclusion — complete branch census and certified row cut for AG25 cover-exclusion pieces
 - ag25-casecensus — family ag25_other — general case-census cut engine with statement adapters for AG25 pieces
 - cubeconquer — family rect-cover-sat — checkpointed cube-and-conquer with an LP filter for rectangle-cover CNFs
+- bnp — family ag25-cover — branch-and-price over enumerated columns (cover LPs), with checkpointed best-first tree

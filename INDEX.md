@@ -20,3 +20,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-pairbound — family pair_bound — exact pair-bound certificates for AG25 pair-certificate pieces (Python, exact integer checks)
 - ag25-covlist — family covlist — complete Lean proofs for the AG25 rows {1,3,7} covering-list certificate pieces
 - ag25-multiclosure — family ag25 — many-table AG25 closure bounds in one kernel DFS (mc_gen, mcw_gen)
+- ag25-qwindow — family ag25 — many-table AG25 closure bounds with a load window (mcq_gen)

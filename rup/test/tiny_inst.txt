@@ -1,0 +1,7 @@
+namespace Rup
+-- x1, ¬x1 : codes 2, 3 ; lemma: empty clause from hints 0 1
+def T0 : Tr := Tr.nd (Tr.nd Tr.lf [3] Tr.lf) [2] (Tr.nd Tr.lf [] Tr.lf)
+theorem t0 : check T0 [[2], [3]] [[0, 1]] 2 2 = true := by decide +kernel
+theorem u0 : ¬ ∃ τ : Nat → Bool, ∀ c ∈ [[2], [3]], SatL τ c := unsat_of_check _ _ _ _ _ t0
+#print axioms u0
+end Rup

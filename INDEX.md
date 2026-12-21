@@ -4,3 +4,4 @@ One folder per tool: generators and solvers built while working pequalnp units o
 Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/<NAME>
 
 - ag25-coverx-cut — family cover_exclusion — complete branch census and certified row cut for AG25 cover-exclusion pieces
+- ag25-casecensus — family ag25_other — general case-census cut engine with statement adapters for AG25 pieces

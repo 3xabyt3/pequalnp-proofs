@@ -9,3 +9,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - bnp — family ag25-cover — branch-and-price over enumerated columns (cover LPs), with checkpointed best-first tree
 - ag25-slotlp — family cover_exclusion — slot and cover LP library for AG25 cover pieces (screening LPs, column generation)
 - ag25-symmetry — family ag25 — orbit reduction of AG25 case lists: 12,000 table automorphisms, Lean transport lemmas
+- ag25-lib — family ag25 — LP, census, cover, SAT, split and Lean-emitter scripts for the AG25 pieces

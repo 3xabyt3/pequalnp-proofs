@@ -23,3 +23,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ag25-qwindow — family ag25 — many-table AG25 closure bounds with a load window (mcq_gen)
 - ue474c985c0dd-tool_headsmall — unit e474c985c0dd — Small head box cases of the AG(2,5) area-54 cover piece (key 6272 B case, head box with at most 3 columns)
 - u1cb9aff338bd-tool_pertables — unit 1cb9aff338bd — Per-A weight tables for the AG(2,5) packing piece with two 5-row boxes A, B through point 8
+- ue82a44a847c4-tool_multipin — unit e82a44a847c4 — Multi-pin residual cover LP (AG(2,5) 25x30 pattern, rectangle-cover exclusion pieces)

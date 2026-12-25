@@ -26,3 +26,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ue82a44a847c4-tool_multipin — unit e82a44a847c4 — Multi-pin residual cover LP (AG(2,5) 25x30 pattern, rectangle-cover exclusion pieces)
 - udc1619b1d6d7-vacuity — unit dc1619b1d6d7 — Vacuity check for the '9 closed boxes + 3-row H through (2,18)' odd-walk pieces (AG(2,5) 25 x 30 table, mask 557122)
 - u8a0864f45145-point0_nondeficient — unit 8a0864f45145 — point0_nondeficient: AG(2,5) deficit-balance pieces (n = 5 boxes through point 0) with a 3-point collinear box T
+- u00d979e653d3-layout_xstab — unit 00d979e653d3 — layout_xstab (w5 2026-12-25, unit 00d979e653d3: opposite layout 101 SIS/SIS, both blanks visible)

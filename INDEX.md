@@ -34,3 +34,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ua3679426558d-layout101_span_blindletter — unit a3679426558d — layout101_span_blindletter (w5 2026-12-26, a3679426558d)
 - u2d90f3b32875-layout101_span_blindletter — unit 2d90f3b32875 — layout101_span_blindletter (w5 2026-12-26, a3679426558d)
 - u2c49449ad6c5-vbox_maxcover — unit 2c49449ad6c5 — vbox_maxcover (AREA54 triple-hit pieces, 2c49449ad6c5)
+- u2e69c44452d5-layout62_eig — unit 2e69c44452d5 — layout62_eig (w2 2026-12-25, ef7cb80314ec)

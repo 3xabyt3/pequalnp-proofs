@@ -28,3 +28,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u8a0864f45145-point0_nondeficient — unit 8a0864f45145 — point0_nondeficient: AG(2,5) deficit-balance pieces (n = 5 boxes through point 0) with a 3-point collinear box T
 - u00d979e653d3-layout_xstab — unit 00d979e653d3 — layout_xstab (w5 2026-12-25, unit 00d979e653d3: opposite layout 101 SIS/SIS, both blanks visible)
 - uded3033b12d4-layout99_bilinear_blind — unit ded3033b12d4 — layout99_bilinear_blind (w5 2026-12-25, ded3033b12d4)
+- uc00946d941ec-layout62_eig — unit c00946d941ec — layout62_eig (w2 2026-12-25, ef7cb80314ec)

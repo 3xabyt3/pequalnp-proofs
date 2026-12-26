@@ -32,3 +32,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u578e6268b68c-layout101_onecolour — unit 578e6268b68c — layout101_onecolour (w2 2026-12-26)
 - uff86fe9c0f41-rowgroup_triplehit — unit ff86fe9c0f41 — rowgroup_triplehit (Opus consult for w2, 2026-12-26, ff86fe9c0f41)
 - ua3679426558d-layout101_span_blindletter — unit a3679426558d — layout101_span_blindletter (w5 2026-12-26, a3679426558d)
+- u2d90f3b32875-layout101_span_blindletter — unit 2d90f3b32875 — layout101_span_blindletter (w5 2026-12-26, a3679426558d)

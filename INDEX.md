@@ -37,3 +37,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u2e69c44452d5-layout62_eig — unit 2e69c44452d5 — layout62_eig (w2 2026-12-25, ef7cb80314ec)
 - u60b7fe506d44-permrank_bricks — unit 60b7fe506d44 — permrank_bricks (w5 2026-12-26, unit 60b7fe506d44: R_F11(5) >= 4)
 - u1c214e6f8e33-layout101_cfree — unit 1c214e6f8e33 — layout101_cfree (w5 2026-12-27, 1c214e6f8e33 / 9599c59ba9f4 layout 101 thread3d side form)
+- u79dbd0324a20-layout9_tspan_close — unit 79dbd0324a20 — layout9_tspan_close (w2 2026-12-27, 79dbd0324a20)

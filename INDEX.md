@@ -40,3 +40,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u79dbd0324a20-layout9_tspan_close — unit 79dbd0324a20 — layout9_tspan_close (w2 2026-12-27, 79dbd0324a20)
 - fin7-fg-moebius-dfs — unit 10ccc2bb6384 — fin7_fg_dfs.c — exact search for the Fin 7 "F G = 2^|s|" Moebius pieces
 - fin7-fg-qonly — unit fb9440044b15 — fin7-fg-qonly: Q-only exact search for Fin 7 "F G = 2^|s|" Moebius pieces
+- u74879651c81a-layout9_tspan_close — unit 74879651c81a — layout9_tspan_close (w2 2026-12-27, 79dbd0324a20)

@@ -43,3 +43,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u74879651c81a-layout9_tspan_close — unit 74879651c81a — layout9_tspan_close (w2 2026-12-27, 79dbd0324a20)
 - udf7a97d75f32-product_rank_sign_z3 — unit df7a97d75f32 — product_rank_sign_z3
 - u08743398be24-product_rank_sign_z3 — unit 08743398be24 — product_rank_sign_z3
+- ub52098efdc08-resk_basics — unit b52098efdc08 — resk_basics: Lean 4 + Mathlib lemmas for Res(k) (PEqualNP.Defs.ProofComplexityResK)

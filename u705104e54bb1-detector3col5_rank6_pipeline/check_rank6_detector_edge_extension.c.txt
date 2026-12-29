@@ -1,0 +1,41 @@
+// tool: exact test for the rank-6 normal form of a 9x9 GF(2) 3COL_5 detector (C = diag(0,0,0,I6), complement form g(H) = det(C + sum_H B_e) = [H not in a star]): does a rank-2 B_e = u1 v1^T + u2 v2^T for a NEW edge exist that satisfies every condition H0+e over the placed edges? U per 2-dim subspace, v2 all 512, v1 by exact Gaussian solve (det affine in v1); ~3.6 min per call
+// in: argv[1] = new edge index (E order 01,02,03,04,12,13,14,23,24,34); stdin lines "edge r0..r8" (placed matrices, rows as 9-bit ints)   out: SOL lines (first 3, or first argv[2]: pass 100000000 for ALL, as cq0364 did) + solution count
+// by: w2 2026-12-28 (from 2602e188daf3)
+// corank: env CORANK=k (default 3) sets C = diag(0_k, I_{9-k}) (w2 12-29: corank-1/2 children of 705104e54bb1)
+// stdin: lines "edge r0 .. r8" (placed edges, rows as 9-bit ints); argv[1] = new edge index.
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+static int KC(void){static int k=-1; if(k<0){char*s=getenv("CORANK"); k=s?atoi(s):3;} return k;}
+static long LIM=3;
+static int E[10][2];
+static int det(const uint16_t *m){uint16_t a[9];for(int i=0;i<9;i++)a[i]=m[i];
+ for(int c=0;c<9;c++){int p=-1;for(int r=c;r<9;r++)if(a[r]>>c&1){p=r;break;} if(p<0)return 0;
+  uint16_t t=a[p];a[p]=a[c];a[c]=t; for(int r=c+1;r<9;r++) if(a[r]>>c&1) a[r]^=a[c];} return 1;}
+static int instar(int H){for(int v=0;v<5;v++){int ok=1;for(int e=0;e<10;e++) if(H>>e&1) if(E[e][0]!=v&&E[e][1]!=v){ok=0;break;} if(ok)return 1;} return 0;}
+int main(int argc,char**argv){int k=0;for(int i=0;i<5;i++)for(int j=i+1;j<5;j++){E[k][0]=i;E[k][1]=j;k++;}
+ int ne=atoi(argv[1]); if(argc>2) LIM=atol(argv[2]); int pe[10],np=0; uint16_t PB[10][9];
+ int e; while(scanf("%d",&e)==1){pe[np]=e; for(int i=0;i<9;i++){int x;scanf("%d",&x);PB[np][i]=x;} np++;}
+ int nH=1<<np; static uint16_t D[1024][9]; static int tgt[1024];
+ for(int h=0;h<nH;h++){int H=1<<ne; for(int i=0;i<9;i++)D[h][i]=(i>=KC())?(1<<i):0;
+  for(int q=0;q<np;q++) if(h>>q&1){H|=1<<pe[q]; for(int i=0;i<9;i++)D[h][i]^=PB[q][i];} tgt[h]=!instar(H);}
+ long nsol=0, nU=0;
+ for(int u1=1;u1<512;u1++)for(int u2=u1+1;u2<512;u2++){int u3=u1^u2; if(u3<u2) continue; nU++;
+  for(int v2=1;v2<512;v2++){
+   // rows of the eqn system: a . v1 = b  (a 9-bit, b bit), Gaussian with pivots
+   uint16_t piv[9]; int pb[9]; int havep[9]={0}; int bad=0;
+   for(int h=0;h<nH&&!bad;h++){uint16_t Dp[9]; for(int i=0;i<9;i++) Dp[i]=D[h][i]^((u2>>i&1)?v2:0);
+    int c0=det(Dp); uint16_t a=0;
+    for(int j=0;j<9;j++){uint16_t T[9]; for(int i=0;i<9;i++) T[i]=Dp[i]^((u1>>i&1)?(1<<j):0); if(det(T)^c0) a|=1<<j;}
+    int b=tgt[h]^c0;
+    for(int j=8;j>=0;j--) if(a>>j&1){ if(havep[j]){a^=piv[j]; b^=pb[j];} else {havep[j]=1;piv[j]=a;pb[j]=b;break;} }
+    if(a==0 && b) bad=1; }
+   if(bad) continue;
+   // enumerate solutions v1 (free vars) and require v1 != 0, v1 != v2
+   int free_=0; for(int j=0;j<9;j++) if(!havep[j]) free_++;
+   for(int m=0;m<(1<<free_);m++){ uint16_t v1=0; int f=0; for(int j=0;j<9;j++) if(!havep[j]){ if(m>>f&1) v1|=1<<j; f++; }
+     for(int j=0;j<9;j++) if(havep[j]){ // back-substitute: piv[j] has leading bit j
+       int val=pb[j]^__builtin_parity((piv[j]&~(1<<j))&v1)&1; if(val) v1|=1<<j; }
+     // pivots must be processed low to high since piv[j] involves lower bits only
+     if(v1 && v1!=v2){ nsol++; if(nsol<=LIM) printf("SOL u1 %d u2 %d v1 %d v2 %d\n",u1,u2,v1,v2); } } } }
+ printf("edge %d: %ld U-subspaces, %ld solutions (U,v2,v1)\n",ne,nU,nsol); return 0;}

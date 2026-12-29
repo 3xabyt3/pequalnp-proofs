@@ -1,0 +1,54 @@
+// tool: join_rank6_detector_edges
+// in: base file (lines "edge r0..r8", rows as 9-bit ints) + sol files (ext6all output: "SOL u1 a u2 b v1 c v2 d" lines) per new edge
+// out: pairwise compatibility counts, then exact DFS over all new edges: full 10-edge detector(s) in the rank-6 normal form, or none
+// by: w2 2026-12-29 (705104e54bb1 / 2602e188daf3, 3COL_5 9x9 GF(2) detector, complement form)
+// Complement form: C = diag(0_3, I_6); g(H) = det(C + sum_{e in H} B_e) must be [H not inside a star of K5] for all H.
+// Per-edge solution sets already satisfy every H with exactly one new edge; this joins them on |H cap new| >= 2.
+// usage: join_rank6_detector_edges base.txt e1:sol_e1.txt e2:sol_e2.txt ... [--max N]
+// env CORANK=k (default 3): C = diag(0_k, I). Pairs with > 3e7 combinations are checked on the fly in the DFS (no table).
+// gcc -O2 -o join join_rank6_detector_edges.c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+static int KC(void){static int k=-1; if(k<0){char*s=getenv("CORANK"); k=s?atoi(s):3;} return k;}
+static int E[10][2];
+static int det9(const uint16_t *m){uint16_t a[9];memcpy(a,m,18);
+ for(int c=0;c<9;c++){int p=-1;for(int r=c;r<9;r++)if(a[r]>>c&1){p=r;break;} if(p<0)return 0;
+  uint16_t t=a[p];a[p]=a[c];a[c]=t; for(int r=c+1;r<9;r++) if(a[r]>>c&1) a[r]^=a[c];} return 1;}
+static int instar(int H){for(int v=0;v<5;v++){int ok=1;for(int e=0;e<10;e++) if(H>>e&1) if(E[e][0]!=v&&E[e][1]!=v){ok=0;break;} if(ok)return 1;} return 0;}
+static int nb; static int be[10]; static uint16_t BB[10][9];
+static int nn; static int ne_[10]; static int ns[10]; static uint16_t (*S[10])[9];
+static uint16_t baseD[32][9]; static int baseH[32];
+static uint8_t *PC[10][10]; // pair compat [i][j] (i<j): ns[i]*ns[j] bits as bytes
+static int pick[10];
+static int paircheck(int i,int a,int j,int b){uint16_t N[9]; for(int r=0;r<9;r++) N[r]=S[i][a][r]^S[j][b][r]; int Hp=(1<<ne_[i])|(1<<ne_[j]);
+ for(int h=0;h<(1<<nb);h++){uint16_t D[9]; for(int r=0;r<9;r++) D[r]=baseD[h][r]^N[r]; if(det9(D)!=!instar(Hp|baseH[h])) return 0;} return 1;} static long nfull=0, maxfull=1, nodes=0;
+static int checkset(int k){ // check all H with new-part containing new edge k, subset of {0..k}, |new part| >= 3 (pairs done by PC)
+ for(int m=0;m<(1<<k);m++){ int cnt=__builtin_popcount(m); if(cnt<2) continue; // with k: >=3 new edges
+  uint16_t N[9]; int Hn=1<<ne_[k]; for(int i=0;i<9;i++) N[i]=S[k][pick[k]][i];
+  for(int j=0;j<k;j++) if(m>>j&1){Hn|=1<<ne_[j]; for(int i=0;i<9;i++) N[i]^=S[j][pick[j]][i];}
+  for(int h=0;h<(1<<nb);h++){uint16_t D[9]; for(int i=0;i<9;i++) D[i]=baseD[h][i]^N[i];
+   if(det9(D)!=!instar(Hn|baseH[h])) return 0;} }
+ return 1;}
+static void dfs(int k){ if(nfull>=maxfull) return;
+ if(k==nn){ nfull++; printf("DETECTOR");
+   for(int j=0;j<nn;j++){printf(" | e%d:",ne_[j]); for(int i=0;i<9;i++) printf(" %d",S[j][pick[j]][i]);} printf("\n"); fflush(stdout); return; }
+ for(int a=0;a<ns[k];a++){ int ok=1; for(int j=0;j<k&&ok;j++) if(PC[j][k]? !PC[j][k][(long)pick[j]*ns[k]+a] : !paircheck(j,pick[j],k,a)) ok=0;
+  if(!ok) continue; pick[k]=a; nodes++; if(checkset(k)) dfs(k+1); if(nfull>=maxfull) return; } }
+int main(int argc,char**argv){int q=0;for(int i=0;i<5;i++)for(int j=i+1;j<5;j++){E[q][0]=i;E[q][1]=j;q++;}
+ FILE*f=fopen(argv[1],"r"); int e; while(fscanf(f,"%d",&e)==1){be[nb]=e; for(int i=0;i<9;i++){int x; if(fscanf(f,"%d",&x)!=1) return 2; BB[nb][i]=x;} nb++;} fclose(f);
+ for(int a=2;a<argc;a++){ if(!strcmp(argv[a],"--max")){maxfull=atol(argv[++a]); continue;}
+  char*c=strchr(argv[a],':'); *c=0; int ed=atoi(argv[a]); FILE*g=fopen(c+1,"r"); char line[256]; int cap=1024; uint16_t (*L)[9]=malloc(cap*18); int n=0;
+  while(fgets(line,256,g)){int u1,u2,v1,v2; if(sscanf(line,"SOL u1 %d u2 %d v1 %d v2 %d",&u1,&u2,&v1,&v2)==4){
+    if(n==cap){cap*=2; L=realloc(L,cap*18);} for(int i=0;i<9;i++) L[n][i]=((u1>>i&1)?v1:0)^((u2>>i&1)?v2:0); n++;}}
+  fclose(g); ne_[nn]=ed; ns[nn]=n; S[nn]=L; nn++; }
+ for(int h=0;h<(1<<nb);h++){int H=0; for(int i=0;i<9;i++) baseD[h][i]=(i>=KC())?(1<<i):0;
+  for(int b=0;b<nb;b++) if(h>>b&1){H|=1<<be[b]; for(int i=0;i<9;i++) baseD[h][i]^=BB[b][i];} baseH[h]=H;}
+ for(int j=0;j<nn;j++) printf("edge %d: %d solutions\n",ne_[j],ns[j]);
+ for(int i=0;i<nn;i++) for(int j=i+1;j<nn;j++){ long cnt=0; if((long)ns[i]*ns[j]>30000000L){PC[i][j]=0; printf("pair %d,%d: on the fly (%ld)\n",ne_[i],ne_[j],(long)ns[i]*ns[j]); continue;} PC[i][j]=malloc((long)ns[i]*ns[j]); int Hp=(1<<ne_[i])|(1<<ne_[j]);
+  for(int a=0;a<ns[i];a++) for(int b=0;b<ns[j];b++){ uint16_t N[9]; for(int r=0;r<9;r++) N[r]=S[i][a][r]^S[j][b][r]; int ok=1;
+   for(int h=0;h<(1<<nb)&&ok;h++){uint16_t D[9]; for(int r=0;r<9;r++) D[r]=baseD[h][r]^N[r]; if(det9(D)!=!instar(Hp|baseH[h])) ok=0;}
+   PC[i][j][(long)a*ns[j]+b]=ok; cnt+=ok; }
+  printf("pair %d,%d: %ld compatible of %ld\n",ne_[i],ne_[j],cnt,(long)ns[i]*ns[j]); fflush(stdout); }
+ dfs(0); printf("DFS done: %ld detector(s) (max %ld), %ld nodes\n",nfull,maxfull,nodes); return 0;}

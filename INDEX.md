@@ -46,3 +46,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - ub52098efdc08-resk_basics — unit b52098efdc08 — resk_basics: Lean 4 + Mathlib lemmas for Res(k) (PEqualNP.Defs.ProofComplexityResK)
 - u58a39e9e34da-masked_det_count_form — unit 58a39e9e34da — masked_det_count_form: sgn on S_n as sums of two-valued product terms (masked determinants, s = 2)
 - ub5a76f1a4880-tool — unit b5a76f1a4880 — R_K(5) Laplace-layer piece with a 3-term product dependency: exact F_p CNF + complex fit
+- u705104e54bb1-detector3col5_rank6_pipeline — unit 705104e54bb1 — Exact base pipeline for 9x9 GF(2) determinantal detectors of 3-colourability on K5 (complement form)

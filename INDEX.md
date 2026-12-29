@@ -49,3 +49,4 @@ Link to a tool by commit: https://github.com/3xabyt3/pequalnp-proofs/tree/<sha>/
 - u705104e54bb1-detector3col5_rank6_pipeline — unit 705104e54bb1 — Exact base pipeline for 9x9 GF(2) determinantal detectors of 3-colourability on K5 (complement form)
 - u2887d891ced1-p6_detector_lastedge — unit 2887d891ced1 — P6 tools: 6 x 6 GF(2) determinant representations of the compressed 3COL_5 function (rank-1 triangle branch)
 - ua49212c25ecf-core-f5-kit — unit a49212c25ecf — R_F5(perm_5) CORE kit (zero branch: M0(0,0) = M1(1,1) = M2(2,2) = 0, at most one zero per cell, sum identity over ZMod 5)
+- u0fe1d16cff81-pow2_pair_fullset_tools — unit 0fe1d16cff81 — Tight power-of-two degree pairs: full-set search tools

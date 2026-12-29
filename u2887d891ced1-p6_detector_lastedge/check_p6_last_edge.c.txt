@@ -1,0 +1,28 @@
+// tool: exhaustive last-edge test for a 6x6 GF(2) det rep (P6 of the 3COL_5 rank-1-triangle branch): given M0 = A0 + sum_{i<6} y_i B_i (stdin), checks det M0 = p OR q and searches ALL rank<=2 6x6 B_de with det(M0 + B_de) = p|q + q s2(d) + p s2(e) on all 64 inputs
+// in: stdin 6 rows A0 then 6x6 rows B_i (row bitmasks; vars 0-2 = d-star, 3-5 = e-star)   out: mismatch count, solutions
+// by: w2 2026-12-29 (2887d891ced1)
+// P6 construction test: M0(y) = A0 + sum_{i<6} y_i E_ii (A0 = two 3x3 circulants + couplings (2,3),(5,0)); check det M0 = p or q,
+// then search ALL rank<=2 6x6 B with det(M0(y) + B) = p|q + q*s2(d) + p*s2(e) for all 64 y (y_de = 1 branch).
+#include <stdio.h>
+#include <stdint.h>
+static int det6(const uint8_t *m){uint8_t a[6];for(int i=0;i<6;i++)a[i]=m[i];
+ for(int c=0;c<6;c++){int p=-1;for(int r=c;r<6;r++)if(a[r]>>c&1){p=r;break;} if(p<0)return 0;
+  uint8_t t=a[p];a[p]=a[c];a[c]=t; for(int r=c+1;r<6;r++) if(a[r]>>c&1) a[r]^=a[c];} return 1;}
+int main(){uint8_t A0[6]={0}, BB[6][6]; // stdin: 6 rows A0 then 6 x 6 rows B_i (row bitmasks)
+ for(int i=0;i<6;i++){int x; if(scanf("%d",&x)!=1) return 2; A0[i]=x;}
+ for(int e=0;e<6;e++) for(int i=0;i<6;i++){int x; if(scanf("%d",&x)!=1) return 2; BB[e][i]=x;}
+ uint8_t M[64][6]; int tgt0[64], tgt1[64]; int bad=0;
+ for(int y=0;y<64;y++){for(int i=0;i<6;i++){M[y][i]=A0[i]; for(int e=0;e<6;e++) if(y>>e&1) M[y][i]^=BB[e][i];}
+  int p=(y&7)==7, q=(y>>3)==7; int d1=y&1,d2=y>>1&1,d3=y>>2&1,e1=y>>3&1,e2=y>>4&1,e3=y>>5&1;
+  int s2d=(d1&d2)^(d1&d3)^(d2&d3), s2e=(e1&e2)^(e1&e3)^(e2&e3);
+  tgt0[y]=p|q; tgt1[y]=(p|q)^(q&s2d)^(p&s2e); if(det6(M[y])!=tgt0[y]) bad++; }
+ printf("det M0 vs p|q: %d mismatches\n",bad);
+ long nsol=0, ntest=0;
+ // all B = u1 v1^T + u2 v2^T, rank <= 2: enumerate column vectors per row via (u1,u2,v1,v2) with canonical U, plus rank 1
+ for(int u1=1;u1<64;u1++) for(int u2=u1;u2<64;u2++){ int rank1=(u2==u1); if(!rank1){int u3=u1^u2; if(u3<u2) continue;}
+  for(int v1=0;v1<64;v1++) for(int v2=(rank1?0:0);v2<(rank1?1:64);v2++){
+   uint8_t B[6]; for(int i=0;i<6;i++) B[i]=((u1>>i&1)?v1:0)^((!rank1&&(u2>>i&1))?v2:0);
+   ntest++; int ok=1;
+   for(int y=0;y<64&&ok;y++){uint8_t T[6]; for(int i=0;i<6;i++) T[i]=M[y][i]^B[i]; if(det6(T)!=tgt1[y]) ok=0;}
+   if(ok){ nsol++; if(nsol<=5){printf("SOL B rows:"); for(int i=0;i<6;i++) printf(" %d",B[i]); printf("\n");} } } }
+ printf("tested %ld (with repeats), solutions %ld\n",ntest,nsol); return 0;}

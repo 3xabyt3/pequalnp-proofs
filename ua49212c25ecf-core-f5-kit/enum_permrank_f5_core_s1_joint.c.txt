@@ -1,0 +1,86 @@
+// tool: R_F5(perm_5) CORE S1 enumeration, JOINT cell-wise backtrack + FORWARD CHECKING (X1,X2,X3 chosen together per cell from the cell's linear solution triples, rank-1 minors on all three; after each choice every open cell must keep a consistent triple; fewest-triples-first order); same solutions as s1e.c.
+// in: ./enum_permrank_f5_core_s1_joint <cap> [first class no.] < c01 class file   out: stdout 'cls B1 X1 X2 X3' lines; stderr per-class counts + TOTAL sols, bt_nodes
+// by: w5 2026-12-29 (a49212c25ecf): 36 CORE orbit reps: 2,277 sols (sorted md5 = s1e.c), 6,489,481 nodes (s1e 708,041,636; joint no-FC 47,736,568); 10 s; gcc -O2.
+// S1 (coset s(0)=0) enumeration for CORE of 2199e1a410ee, per C01 class (B2,B3) from c01.txt.
+// S1 local: index 0 = orig 1, 1..3 = orig 2..4; blocks local 0..2 = orig 2..4.
+// Terms: k=1 (orig 1; A_1(1,1)=0, block B1 free, canonical under block torus: support forest cells = 1),
+//        k=2 (orig 2; block B2 from class, A_2(1,1)=1), k=3 (orig 3; B3 from class, A_3(1,1)=1); A_k(0,0)=1.
+// X_k[r][c] = A_k(r,1) A_k(1,c) (orig rows/cols r,c in 2..4), rank<=1, enumerated / solved.
+// Equations: for (r,c) the two perms s with s(1)=c, s(r)=1, s(0)=0:  sum_k X_k[r][c] * (2x2 product of B_k) = sgn(s).
+// amoz: B1 zero cells avoid B2 zero cells (B3 zero-free).
+// Output lines: cls B1 X1 X2 X3 ; stderr: per-class counts.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define P 5
+static int R1[4000][9]; static int nR1=0;
+static int rank1(const int*m){ for(int a=0;a<3;a++)for(int b=a+1;b<3;b++)for(int c=0;c<3;c++)for(int d=c+1;d<3;d++){int v=(m[a*3+c]*m[b*3+d]-m[a*3+d]*m[b*3+c])%P; if(v<0)v+=P; if(v) return 0;} return 1;}
+static int B[4][3][3];
+static int sg[3][3][2], pr[4][3][3][2]; // per cell, per perm j: sign, and per term 2x2 product
+static int cand[9][5][25][2], nc[9][5];
+static int X1[9],X2[9],X3[9]; static long nsol; static int cls; static long cap=2000000;
+static void out(void){ nsol++; if(nsol>cap) return; printf("%d ",cls);
+  for(int i=0;i<9;i++)printf("%d",B[1][i/3][i%3]); printf(" ");
+  for(int i=0;i<9;i++)printf("%d",X1[i]); printf(" "); for(int i=0;i<9;i++)printf("%d",X2[i]); printf(" "); for(int i=0;i<9;i++)printf("%d",X3[i]); printf("\n");}
+static int okm(int*X,int r,int c){ for(int r2=0;r2<r;r2++)for(int c2=0;c2<c;c2++){int v=(X[r2*3+c2]*X[r*3+c]-X[r2*3+c]*X[r*3+c2])%P; if(v) return 0;} return 1;}
+static long nodes=0; static int ord[9], asg[9];
+static int okg(int*X,int r,int c){ for(int r2=0;r2<3;r2++)for(int c2=0;c2<3;c2++){ if(r2==r||c2==c) continue;
+  if(!asg[r2*3+c2]||!asg[r2*3+c]||!asg[r*3+c2]) continue; int v=(X[r2*3+c2]*X[r*3+c]-X[r2*3+c]*X[r*3+c2])%P; if(v) return 0;} return 1;}
+static int fc(int k){ // forward check: every unassigned cell keeps a candidate triple
+  for(int kk=k;kk<9;kk++){ int cell=ord[kk], r=cell/3, c=cell%3, ok=0; asg[cell]=1;
+    for(int v=0;v<5&&!ok;v++){ X1[cell]=v; if(!okg(X1,r,c)) continue;
+      for(int i=0;i<nc[cell][v];i++){ X2[cell]=cand[cell][v][i][0]; X3[cell]=cand[cell][v][i][1]; if(okg(X2,r,c)&&okg(X3,r,c)){ok=1;break;} } }
+    asg[cell]=0; if(!ok) return 0; }
+  return 1; }
+static void bt2(int k){ nodes++;
+  if(k==9){ out(); return; }
+  int cell=ord[k]; int r=cell/3,c=cell%3; asg[cell]=1;
+  for(int v=0;v<5;v++){ X1[cell]=v; if(!okg(X1,r,c)) continue;
+    for(int i=0;i<nc[cell][v];i++){ X2[cell]=cand[cell][v][i][0]; X3[cell]=cand[cell][v][i][1];
+      if(okg(X2,r,c)&&okg(X3,r,c)){ int sv1=X1[cell],sv2=X2[cell],sv3=X3[cell]; if(fc(k+1)){ X1[cell]=sv1;X2[cell]=sv2;X3[cell]=sv3; bt2(k+1);} X1[cell]=sv1; } } }
+  asg[cell]=0;
+}
+static void bt(int cell){ nodes++;
+  if(cell==9){ out(); return; }
+  int r=cell/3,c=cell%3, v=X1[cell];
+  for(int i=0;i<nc[cell][v];i++){ X2[cell]=cand[cell][v][i][0]; X3[cell]=cand[cell][v][i][1];
+    if(okm(X2,r,c)&&okm(X3,r,c)) bt(cell+1); }
+}
+static int sgnperm(int*q,int n){int s=1; for(int i=0;i<n;i++)for(int j=i+1;j<n;j++) if(q[i]>q[j]) s=-s; return s;}
+int main(int argc,char**argv){
+  if(argc>1) cap=atol(argv[1]);
+  for(int m=0;m<1953125;m++){int v[9],x=m; for(int i=0;i<9;i++){v[i]=x%5;x/=5;} if(rank1(v)) memcpy(R1[nR1++],v,sizeof v);}
+  char s2[16],s3[16]; cls=-1; long tot=0; if(argc>2) cls=atoi(argv[2])-1;
+  while(scanf("%15s %15s",s2,s3)==2){ cls++;
+    for(int i=0;i<9;i++){B[2][i/3][i%3]=s2[i]-'0'; B[3][i/3][i%3]=s3[i]-'0';}
+    // perms: local 4-perm q over {0,1,2,3} (0 = orig 1). For cell (r,c): q[0]=c+1, q[r+1]=0, others.
+    for(int r=0;r<3;r++)for(int c=0;c<3;c++){ int rr[2],cc[2],a=0,b=0; for(int i=0;i<3;i++){ if(i!=r) rr[a++]=i; if(i!=c) cc[b++]=i; }
+      for(int j=0;j<2;j++){ int q[4]; q[0]=c+1; q[r+1]=0; q[rr[0]+1]=cc[j]+1; q[rr[1]+1]=cc[1-j]+1; sg[r][c][j]=(sgnperm(q,4)+P)%P;
+        for(int k=2;k<4;k++) pr[k][r][c][j]=B[k][rr[0]][cc[j]]*B[k][rr[1]][cc[1-j]]%P; } }
+    // C01 check: sum_k B_k products over S3 = sgn (A_k(1,1)=1 for k=2,3)
+    { int p3[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}}; for(int t=0;t<6;t++){int v=0; for(int k=2;k<4;k++) v+=B[k][0][p3[t][0]]*B[k][1][p3[t][1]]*B[k][2][p3[t][2]]; if(((v%P)+P)%P!=(sgnperm(p3[t],3)+P)%P){fprintf(stderr,"C01 FAIL cls %d\n",cls);return 1;}}}
+    nsol=0; long nB=0;
+    for(int mask=0;mask<512;mask++){
+      int amz=0; for(int cell=0;cell<9;cell++) if(!(mask>>cell&1) && (B[2][cell/3][cell%3]==0||B[3][cell/3][cell%3]==0)) amz=1;
+      if(amz) continue;
+      int par[6]; for(int i=0;i<6;i++)par[i]=i; int freec[9], nf=0;
+      for(int cell=0;cell<9;cell++) if(mask>>cell&1){ int ra=cell/3, rb=3+cell%3; while(par[ra]!=ra)ra=par[ra]; while(par[rb]!=rb)rb=par[rb]; if(ra!=rb) par[ra]=rb; else freec[nf++]=cell; }
+      long lim=1; for(int i=0;i<nf;i++) lim*=4;
+      for(long code=0;code<lim;code++){ long cc2=code;
+        for(int cell=0;cell<9;cell++) B[1][cell/3][cell%3]=(mask>>cell&1)?1:0;
+        for(int i=0;i<nf;i++){ B[1][freec[i]/3][freec[i]%3]=1+cc2%4; cc2/=4; }
+        nB++;
+        for(int r=0;r<3;r++)for(int c=0;c<3;c++){ int rr[2],cc[2],a=0,b=0; for(int i=0;i<3;i++){ if(i!=r) rr[a++]=i; if(i!=c) cc[b++]=i; }
+          for(int j=0;j<2;j++) pr[1][r][c][j]=B[1][rr[0]][cc[j]]*B[1][rr[1]][cc[1-j]]%P; }
+        for(int cell=0;cell<9;cell++){ int r=cell/3,c=cell%3; for(int v=0;v<5;v++){ nc[cell][v]=0;
+          for(int x2=0;x2<5;x2++)for(int x3=0;x3<5;x3++){ int g=1; for(int j=0;j<2;j++){ int s=(v*pr[1][r][c][j]+x2*pr[2][r][c][j]+x3*pr[3][r][c][j])%P; if(s!=sg[r][c][j]){g=0;break;} }
+            if(g){ cand[cell][v][nc[cell][v]][0]=x2; cand[cell][v][nc[cell][v]][1]=x3; nc[cell][v]++; } } } }
+        { int cnt[9]; for(int i=0;i<9;i++){cnt[i]=0; for(int v=0;v<5;v++) cnt[i]+=nc[i][v]; ord[i]=i;}
+          for(int i=0;i<9;i++)for(int j=i+1;j<9;j++) if(cnt[ord[j]]<cnt[ord[i]]){int t=ord[i];ord[i]=ord[j];ord[j]=t;}
+          memset(asg,0,sizeof asg); bt2(0); }
+      }
+    }
+    fprintf(stderr,"cls %d B1 %ld sols %ld\n",cls,nB,nsol); tot+=nsol;
+  }
+  fprintf(stderr,"TOTAL %ld bt_nodes %ld\n",tot,nodes); return 0;
+}

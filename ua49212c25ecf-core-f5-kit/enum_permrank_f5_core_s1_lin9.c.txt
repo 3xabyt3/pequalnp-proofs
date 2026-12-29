@@ -1,0 +1,148 @@
+// tool: R_F5(perm_5) CORE S1 via LEMMA LIN9: per B1, cell lines (X1,X2,X3) = base + t dir, minor combinations lam (orthogonal to the two quadratic coefficient vectors) give an affine system in the 9 t's; solve, then fully check candidates; DFS fallback for plane-heavy B1; cross-checks per-B1 counts against the interleaved DFS.
+// in: ./enum_permrank_f5_core_s1_lin9 <cap> < c01 class file   out: stderr per-class lines + LIN9 summary (candidates, pivots, mismatches) + TOTAL
+// by: Opus consult for w5 2026-12-29 (a49212c25ecf), rerun by w5: 36 CORE reps: 39,566/39,570 B1 linear, 25,767 killed by the linear test, 2,892,500 candidates -> 2,277 sols, 0 mismatches; gcc -O2, ~4 min incl. DFS cross-check.
+// S1 (coset s(0)=0) enumeration for CORE of 2199e1a410ee, per C01 class (B2,B3) from c01.txt.
+// S1 local: index 0 = orig 1, 1..3 = orig 2..4; blocks local 0..2 = orig 2..4.
+// Terms: k=1 (orig 1; A_1(1,1)=0, block B1 free, canonical under block torus: support forest cells = 1),
+//        k=2 (orig 2; block B2 from class, A_2(1,1)=1), k=3 (orig 3; B3 from class, A_3(1,1)=1); A_k(0,0)=1.
+// X_k[r][c] = A_k(r,1) A_k(1,c) (orig rows/cols r,c in 2..4), rank<=1, enumerated / solved.
+// Equations: for (r,c) the two perms s with s(1)=c, s(r)=1, s(0)=0:  sum_k X_k[r][c] * (2x2 product of B_k) = sgn(s).
+// amoz: B1 zero cells avoid B2 zero cells (B3 zero-free).
+// Output lines: cls B1 X1 X2 X3 ; stderr: per-class counts.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define P 5
+static int R1[4000][9]; static int nR1=0;
+static int rank1(const int*m){ for(int a=0;a<3;a++)for(int b=a+1;b<3;b++)for(int c=0;c<3;c++)for(int d=c+1;d<3;d++){int v=(m[a*3+c]*m[b*3+d]-m[a*3+d]*m[b*3+c])%P; if(v<0)v+=P; if(v) return 0;} return 1;}
+static int B[4][3][3];
+static int sg[3][3][2], pr[4][3][3][2]; // per cell, per perm j: sign, and per term 2x2 product
+static int cand[9][5][25][2], nc[9][5];
+static int X1[9],X2[9],X3[9]; static long nsol; static int cls; static long cap=2000000;
+static void out(void){ nsol++; if(nsol>cap) return; printf("%d ",cls);
+  for(int i=0;i<9;i++)printf("%d",B[1][i/3][i%3]); printf(" ");
+  for(int i=0;i<9;i++)printf("%d",X1[i]); printf(" "); for(int i=0;i<9;i++)printf("%d",X2[i]); printf(" "); for(int i=0;i<9;i++)printf("%d",X3[i]); printf("\n");}
+static int okm(int*X,int r,int c){ for(int r2=0;r2<r;r2++)for(int c2=0;c2<c;c2++){int v=(X[r2*3+c2]*X[r*3+c]-X[r2*3+c]*X[r*3+c2])%P; if(v) return 0;} return 1;}
+static int ord[9]={0,1,3,4,2,5,6,7,8}; static int placed[9]; static int tri[9][125][3], nt[9]; static long nodes, tries;
+static int mok(int*X,int a,int b,int c,int d){ int v=(X[a]*X[d]-X[b]*X[c])%P; return v==0; }
+static void dfs(int i){
+  if(i==9){ out(); return; }
+  int cell=ord[i], r=cell/3, c=cell%3;
+  for(int t=0;t<nt[cell];t++){ tries++; X1[cell]=tri[cell][t][0]; X2[cell]=tri[cell][t][1]; X3[cell]=tri[cell][t][2]; int ok=1;
+    for(int r2=0;r2<3&&ok;r2++) for(int c2=0;c2<3&&ok;c2++){ if(r2==r||c2==c) continue; int a=r2*3+c2,b=r2*3+c,d=r*3+c2;
+      if(!placed[a]||!placed[b]||!placed[d]) continue;
+      if(!mok(X1,a,b,d,cell)||!mok(X2,a,b,d,cell)||!mok(X3,a,b,d,cell)) ok=0; }
+    if(!ok) continue; nodes++; placed[cell]=1; dfs(i+1); placed[cell]=0; }
+}
+
+static long linB1, linSolCand, linSols, mism, fbB1, fbNodes, rankH[10], lincost;
+static int inv5[5]={0,1,3,2,4};
+static int md(int x){ x%=P; return x<0?x+P:x; }
+static long linSolves;
+static int LC[9][3][3], LN[9], Lvalid; static long kilB1;
+static long solve_lin(int base[9][3],int dir[9][3],int*fixed){
+  int M[40][10]; int nr=0; int mi=-1;
+  for(int cell=0;cell<9;cell++) if(fixed[cell]){ memset(M[nr],0,sizeof M[nr]); M[nr][cell]=1; nr++; }
+  for(int r1=0;r1<3;r1++)for(int r2=r1+1;r2<3;r2++)for(int c1=0;c1<3;c1++)for(int c2=c1+1;c2<3;c2++){
+    int a=r1*3+c1,d=r2*3+c2,b=r1*3+c2,c=r2*3+c1;
+    mi++; int Q[2][3]; for(int k=0;k<3;k++){ Q[0][k]=dir[a][k]*dir[d][k]%P; Q[1][k]=dir[b][k]*dir[c][k]%P; }
+    int L[3][3]; int nl=0;
+    if(Lvalid){ nl=LN[mi]; memcpy(L,LC[mi],sizeof L); goto have; }
+    // all lam in F5^3 with Q lam = 0 (left kernel basis by brute force over 124 nonzero lam, keep independent ones)
+    for(int l=1;l<125&&nl<3;l++){ int lam[3]={l%5,(l/5)%5,l/25}; if(md(Q[0][0]*lam[0]+Q[0][1]*lam[1]+Q[0][2]*lam[2])||md(Q[1][0]*lam[0]+Q[1][1]*lam[1]+Q[1][2]*lam[2])) continue;
+      // independence test vs L (rank of up to 3 vectors)
+      int T[3][3]; for(int i=0;i<nl;i++) memcpy(T[i],L[i],sizeof T[i]); memcpy(T[nl],lam,sizeof lam); int rr=0; for(int col=0;col<3&&rr<=nl;col++){int p=-1; for(int i=rr;i<=nl;i++) if(T[i][col]){p=i;break;} if(p<0) continue; for(int t=0;t<3;t++){int tmp=T[p][t];T[p][t]=T[rr][t];T[rr][t]=tmp;} int iv=inv5[T[rr][col]]; for(int t=0;t<3;t++) T[rr][t]=T[rr][t]*iv%P; for(int i=0;i<=nl;i++) if(i!=rr&&T[i][col]){int f=T[i][col]; for(int t=0;t<3;t++) T[i][t]=md(T[i][t]-f*T[rr][t]);} rr++; }
+      if(rr==nl+1) memcpy(L[nl++],lam,sizeof lam); }
+    LN[mi]=nl; memcpy(LC[mi],L,sizeof L);
+    have:;
+    for(int li=0;li<nl;li++){ int row[10]={0};
+      for(int k=0;k<3;k++){ int Lk=L[li][k]; if(!Lk) continue;
+        row[a]+=Lk*dir[a][k]*base[d][k]; row[d]+=Lk*base[a][k]*dir[d][k]; row[b]-=Lk*dir[b][k]*base[c][k]; row[c]-=Lk*base[b][k]*dir[c][k];
+        row[9]-= Lk*(base[a][k]*base[d][k]-base[b][k]*base[c][k]); }
+      for(int i=0;i<10;i++) row[i]=md(row[i]); memcpy(M[nr++],row,sizeof row); } }
+  Lvalid=1; linSolves++;
+  int piv[9],np=0,r=0; for(int col=0;col<9&&r<nr;col++){ int p=-1; for(int i=r;i<nr;i++) if(M[i][col]){p=i;break;} if(p<0) continue;
+    if(p!=r) for(int t=0;t<10;t++){int tmp=M[p][t];M[p][t]=M[r][t];M[r][t]=tmp;}
+    int iv=inv5[M[r][col]]; for(int t=0;t<10;t++) M[r][t]=M[r][t]*iv%P;
+    for(int i=0;i<nr;i++) if(i!=r&&M[i][col]){int f=M[i][col]; for(int t=0;t<10;t++) M[i][t]=md(M[i][t]-f*M[r][t]);}
+    piv[np++]=col; r++; lincost++; }
+  rankH[r]++;
+  for(int i=r;i<nr;i++) if(M[i][9]) return 0;
+  int isp[9]={0}; for(int i=0;i<np;i++) isp[piv[i]]=1; int fr[9],nfr=0; for(int c=0;c<9;c++) if(!isp[c]) fr[nfr++]=c;
+  long lim=1; for(int i=0;i<nfr;i++) lim*=5; long found=0;
+  for(long code=0;code<lim;code++){ int t[9]; long cc=code; for(int i=0;i<nfr;i++){ t[fr[i]]=cc%5; cc/=5; }
+    for(int i=0;i<np;i++){ int v=M[i][9]; for(int j=0;j<nfr;j++) v-=M[i][fr[j]]*t[fr[j]]; t[piv[i]]=md(v); }
+    linSolCand++;
+    int Xs[3][9]; for(int cell=0;cell<9;cell++) for(int k=0;k<3;k++) Xs[k][cell]=md(base[cell][k]+t[cell]*dir[cell][k]);
+    int ok=1; for(int r1=0;r1<3&&ok;r1++)for(int r2=r1+1;r2<3&&ok;r2++)for(int c1=0;c1<3&&ok;c1++)for(int c2=c1+1;c2<3&&ok;c2++)
+      for(int k=0;k<3;k++) if(md(Xs[k][r1*3+c1]*Xs[k][r2*3+c2]-Xs[k][r1*3+c2]*Xs[k][r2*3+c1])) {ok=0;break;}
+    if(ok) found++; }
+  return found;
+}
+static long planeEnum;
+static long lin_case(void){
+  int base[9][3],dir[9][3],fixed[9]={0}; int pc[9],npc=0; int pb[9][3], pd1[9][3];
+  for(int cell=0;cell<9;cell++){
+    if(nt[cell]==5){ for(int k=0;k<3;k++){ base[cell][k]=tri[cell][0][k]; dir[cell][k]=md(tri[cell][1][k]-tri[cell][0][k]); }
+      for(int t=0;t<5;t++){ int f=0; for(int q=0;q<5;q++){ int ok=1; for(int k=0;k<3;k++) if(tri[cell][q][k]!=md(base[cell][k]+t*dir[cell][k])) ok=0; if(ok) f=1; } if(!f) return -1; } }
+    else if(nt[cell]==25){ // plane: base + s d1 + t d2; enumerate s, keep t as the line parameter
+      int d1[3],d2[3]; for(int k=0;k<3;k++){ pb[cell][k]=tri[cell][0][k]; d1[k]=md(tri[cell][1][k]-tri[cell][0][k]); }
+      int got=0; for(int q=2;q<25&&!got;q++){ for(int k=0;k<3;k++) d2[k]=md(tri[cell][q][k]-tri[cell][0][k]);
+        int cr[3]={md(d1[1]*d2[2]-d1[2]*d2[1]),md(d1[2]*d2[0]-d1[0]*d2[2]),md(d1[0]*d2[1]-d1[1]*d2[0])}; if(cr[0]||cr[1]||cr[2]) got=1; }
+      if(!got) return -1;
+      for(int s=0;s<5;s++)for(int t=0;t<5;t++){ int f=0; for(int q=0;q<25&&!f;q++){ int ok=1; for(int k=0;k<3;k++) if(tri[cell][q][k]!=md(pb[cell][k]+s*d1[k]+t*d2[k])) ok=0; if(ok) f=1; } if(!f) return -1; }
+      for(int k=0;k<3;k++){ pd1[cell][k]=d1[k]; dir[cell][k]=d2[k]; } pc[npc++]=cell; }
+    else return -1; }
+  Lvalid=0; long lim=1; for(int i=0;i<npc;i++) lim*=5; if(lim>625) return -1; long found=0; long c0=linSolCand;
+  for(long code=0;code<lim;code++){ long cc=code; for(int i=0;i<npc;i++){ int s=cc%5; cc/=5; for(int k=0;k<3;k++) base[pc[i]][k]=md(pb[pc[i]][k]+s*pd1[pc[i]][k]); }
+    planeEnum++; found+=solve_lin(base,dir,fixed); }
+  if(linSolCand==c0) kilB1++;
+  return found;
+}
+static void bt(int cell){
+  if(cell==9){ out(); return; }
+  int r=cell/3,c=cell%3, v=X1[cell];
+  for(int i=0;i<nc[cell][v];i++){ X2[cell]=cand[cell][v][i][0]; X3[cell]=cand[cell][v][i][1];
+    if(okm(X2,r,c)&&okm(X3,r,c)) bt(cell+1); }
+}
+static int sgnperm(int*q,int n){int s=1; for(int i=0;i<n;i++)for(int j=i+1;j<n;j++) if(q[i]>q[j]) s=-s; return s;}
+static long TN,TT,TB,TBd;
+int main(int argc,char**argv){
+  if(argc>1) cap=atol(argv[1]);
+  for(int m=0;m<0;m++){int v[9],x=m; for(int i=0;i<9;i++){v[i]=x%5;x/=5;} if(rank1(v)) memcpy(R1[nR1++],v,sizeof v);}
+  char s2[16],s3[16]; cls=-1; long tot=0;
+  while(scanf("%15s %15s",s2,s3)==2){ cls++;
+    for(int i=0;i<9;i++){B[2][i/3][i%3]=s2[i]-'0'; B[3][i/3][i%3]=s3[i]-'0';}
+    // perms: local 4-perm q over {0,1,2,3} (0 = orig 1). For cell (r,c): q[0]=c+1, q[r+1]=0, others.
+    for(int r=0;r<3;r++)for(int c=0;c<3;c++){ int rr[2],cc[2],a=0,b=0; for(int i=0;i<3;i++){ if(i!=r) rr[a++]=i; if(i!=c) cc[b++]=i; }
+      for(int j=0;j<2;j++){ int q[4]; q[0]=c+1; q[r+1]=0; q[rr[0]+1]=cc[j]+1; q[rr[1]+1]=cc[1-j]+1; sg[r][c][j]=(sgnperm(q,4)+P)%P;
+        for(int k=2;k<4;k++) pr[k][r][c][j]=B[k][rr[0]][cc[j]]*B[k][rr[1]][cc[1-j]]%P; } }
+    // C01 check: sum_k B_k products over S3 = sgn (A_k(1,1)=1 for k=2,3)
+    { int p3[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}}; for(int t=0;t<6;t++){int v=0; for(int k=2;k<4;k++) v+=B[k][0][p3[t][0]]*B[k][1][p3[t][1]]*B[k][2][p3[t][2]]; if(((v%P)+P)%P!=(sgnperm(p3[t],3)+P)%P){fprintf(stderr,"C01 FAIL cls %d\n",cls);return 1;}}}
+    nsol=0; long nB=0; nodes=0; tries=0; long nBdead=0;
+    for(int mask=0;mask<512;mask++){
+      int amz=0; for(int cell=0;cell<9;cell++) if(!(mask>>cell&1) && B[2][cell/3][cell%3]==0) amz=1;
+      if(amz) continue;
+      int par[6]; for(int i=0;i<6;i++)par[i]=i; int freec[9], nf=0;
+      for(int cell=0;cell<9;cell++) if(mask>>cell&1){ int ra=cell/3, rb=3+cell%3; while(par[ra]!=ra)ra=par[ra]; while(par[rb]!=rb)rb=par[rb]; if(ra!=rb) par[ra]=rb; else freec[nf++]=cell; }
+      long lim=1; for(int i=0;i<nf;i++) lim*=4;
+      for(long code=0;code<lim;code++){ long cc2=code;
+        for(int cell=0;cell<9;cell++) B[1][cell/3][cell%3]=(mask>>cell&1)?1:0;
+        for(int i=0;i<nf;i++){ B[1][freec[i]/3][freec[i]%3]=1+cc2%4; cc2/=4; }
+        nB++;
+        for(int r=0;r<3;r++)for(int c=0;c<3;c++){ int rr[2],cc[2],a=0,b=0; for(int i=0;i<3;i++){ if(i!=r) rr[a++]=i; if(i!=c) cc[b++]=i; }
+          for(int j=0;j<2;j++) pr[1][r][c][j]=B[1][rr[0]][cc[j]]*B[1][rr[1]][cc[1-j]]%P; }
+        for(int cell=0;cell<9;cell++){ int r=cell/3,c=cell%3; for(int v=0;v<5;v++){ nc[cell][v]=0;
+          for(int x2=0;x2<5;x2++)for(int x3=0;x3<5;x3++){ int g=1; for(int j=0;j<2;j++){ int s=(v*pr[1][r][c][j]+x2*pr[2][r][c][j]+x3*pr[3][r][c][j])%P; if(s!=sg[r][c][j]){g=0;break;} }
+            if(g){ cand[cell][v][nc[cell][v]][0]=x2; cand[cell][v][nc[cell][v]][1]=x3; nc[cell][v]++; } } } }
+        { int dead=0; for(int cell=0;cell<9;cell++){ nt[cell]=0; for(int v=0;v<5;v++) for(int q=0;q<nc[cell][v];q++){ tri[cell][nt[cell]][0]=v; tri[cell][nt[cell]][1]=cand[cell][v][q][0]; tri[cell][nt[cell]][2]=cand[cell][v][q][1]; nt[cell]++; } if(!nt[cell]) dead=1; }
+          if(dead) nBdead++; else { int allline=1; for(int cell=0;cell<9;cell++) if(nt[cell]!=5) allline=0;
+            long f=lin_case(); (void)allline;
+            long n0=nsol, nd0=nodes; memset(placed,0,sizeof placed); dfs(0);
+            if(f>=0){ linB1++; linSols+=f; if(f!=nsol-n0) mism++; } else { fbB1++; fbNodes+=nodes-nd0; } } }
+      }
+    }
+    fprintf(stderr,"cls %d B1 %ld B1dead %ld sols %ld dfs_nodes %ld tries %ld\n",cls,nB,nBdead,nsol,nodes,tries); tot+=nsol; TN+=nodes; TT+=tries; TB+=nB; TBd+=nBdead;
+  }
+  fprintf(stderr,"B1 with zero linear candidates (killed by the linear test alone) %ld\n",kilB1); fprintf(stderr,"linear solves %ld (plane-cell points enumerated %ld)\n",linSolves,planeEnum); fprintf(stderr,"LIN9: line-B1 %ld (lin sols %ld, linear-system candidates %ld, pivots %ld, mismatches vs DFS %ld); fallback B1 %ld (dfs nodes %ld)\n",linB1,linSols,linSolCand,lincost,mism,fbB1,fbNodes); for(int i=0;i<10;i++) if(rankH[i]) fprintf(stderr,"rank %d: %ld\n",i,rankH[i]); fprintf(stderr,"TOTAL sols %ld B1 %ld B1dead %ld dfs_nodes %ld tries %ld\n",tot,TB,TBd,TN,TT); return 0;
+}
